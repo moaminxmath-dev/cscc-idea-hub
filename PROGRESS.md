@@ -15,13 +15,26 @@
   - Created migration `002_tables.sql` (11 tables, RLS enabled, smallint vote check).
   - Created migration `003_indexes.sql` (case-insensitive username index, partial unique active policy index, FK and performance indexes).
 
+- [x] **Step 3: Authentication & Authorization**
+  - Installed `@supabase/ssr` and created browser, server, and server-only service-role admin clients.
+  - Implemented `middleware.ts` for session refresh, route protection, and open-redirect validation.
+  - Built auth pages: `/login` (email/password + Google OAuth), `/auth/callback`, `/suspended`, `/forgot-password`, `/reset-password`.
+  - Created database migrations:
+    - `004_helper_functions_and_triggers.sql` (`updated_at` trigger, role/status self-change protection trigger).
+    - `005_rls_policies.sql` (comprehensive RLS policies for all tables, vote restrictions, public scores view, suspended user checks).
+    - `006_promote_first_admin.sql` (commented upsert for `admin@example.com`).
+  - Created `supabase/tests/rls_test.sql` for RLS validation.
+  - Updated `README.md` with Supabase dashboard settings and Google OAuth instructions.
+
 ## Decisions Made
 - Used Next.js with App Router and TypeScript.
 - Configured Tailwind CSS v4.
 - Implemented modular monolith structure matching Section 11.3.
 - Enforced vote values via smallint check (`-1`, `1`) and case-insensitive username index.
+- No auto-profile creation on signup; profiles created upon invitation redemption in Step 4.
 
 ## Next Step
-- [ ] **Step 3: Authentication and authorization: Supabase Auth, Google OAuth, sessions, role and status checks, RLS policies, admin-promotion SQL**
+- [ ] **Step 4: Invitations and membership**
+
 
 

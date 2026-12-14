@@ -14,6 +14,19 @@ Copy `.env.example` to `.env` and fill in your credentials:
 ```bash
 cp .env.example .env
 ```
+*Note: `SUPABASE_SERVICE_ROLE_KEY` is server-only and must never be exposed to the browser.*
+
+## Supabase Dashboard Setup & Google OAuth
+
+1. **Authentication Providers**:
+   - Go to Supabase Dashboard → Authentication → Providers.
+   - Enable **Google**.
+   - Enter your Google OAuth Client ID and Client Secret (obtained from Google Cloud Console).
+   - Set Redirect URL to: `https://<your-project-ref>.supabase.co/auth/v1/callback` (or `http://localhost:3000/auth/callback` for local).
+2. **Site URL**:
+   - Go to Authentication → URL Configuration.
+   - Set Site URL to your application URL (e.g., `http://localhost:3000`).
+   - Add Redirect URLs: `http://localhost:3000/auth/callback` and production equivalents.
 
 ## Running with Docker
 
@@ -33,10 +46,12 @@ docker compose up
 
 ## Database Migrations
 
-Migration SQL files are located in `/supabase/migrations/`:
+Migration SQL files in `/supabase/migrations/` (run in order):
 1. `001_extensions_and_enums.sql`
 2. `002_tables.sql`
 3. `003_indexes.sql`
+4. `004_helper_functions_and_triggers.sql`
+5. `005_rls_policies.sql`
+6. `006_promote_first_admin.sql` (edit email and run to promote admin)
 
-Run these files in order in your Supabase SQL Editor.
 
