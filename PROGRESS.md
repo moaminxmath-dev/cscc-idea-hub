@@ -4,7 +4,7 @@
 - [x] **Step 1: Project Setup & Foundation**
   - Initialized Next.js (App Router, TypeScript, Tailwind CSS v4).
   - Created module-based folder structure (`src/modules/*`).
-  - Configured environment variables template (`.env.example`).
+  - Configured environment variables (`.env` and `.env.example`) with `GEMINI_MODEL_LIGHT=gemini-3.5-flash-light` and `GEMINI_MODEL_HEAVY=gemini-4-hydrogen`.
   - Set up placeholder home page and verified build, lint, and dev server.
 
 ## Decisions Made
@@ -14,3 +14,4 @@
 
 ## Next Step
 - [ ] **Step 2: Docker setup, `.env.example`, and the first SQL files (extensions, enums, tables, indexes)**
+
