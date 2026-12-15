@@ -3,10 +3,6 @@
 -- Description: Creates database roles, stub auth schema, and helper functions
 -- ============================================================================
 
-DROP DATABASE IF EXISTS ideahub_test;
-CREATE DATABASE ideahub_test;
-\c ideahub_test
-
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Stub auth schema
@@ -41,6 +37,13 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION auth.uid() TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO authenticated;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO anon;
+
+
+
 

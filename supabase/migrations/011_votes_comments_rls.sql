@@ -62,6 +62,7 @@ CREATE POLICY "Admins can manage all votes" ON votes
 DROP POLICY IF EXISTS "Anyone can view comments on approved ideas" ON comments;
 DROP POLICY IF EXISTS "Active members can create comments" ON comments;
 DROP POLICY IF EXISTS "Authors can update own comments" ON comments;
+DROP POLICY IF EXISTS "Authors and admins can update comments" ON comments;
 DROP POLICY IF EXISTS "Admins can manage comments" ON comments;
 
 CREATE POLICY "Anyone can view comments on approved ideas" ON comments
@@ -90,6 +91,10 @@ CREATE POLICY "Authors and admins can update comments" ON comments
     FOR UPDATE USING (
         (author_id = auth.uid() AND is_active_user())
         OR is_admin_user()
+    )
+    WITH CHECK (
+        (author_id = auth.uid() AND is_active_user())
+        OR is_admin_user()
     );
 
 CREATE POLICY "Admins can manage comments" ON comments
@@ -114,3 +119,4 @@ JOIN ideas i ON c.idea_id = i.id
 WHERE c.deleted_at IS NULL 
   AND i.status = 'approved' 
   AND i.deleted_at IS NULL;
+
