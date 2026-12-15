@@ -71,7 +71,7 @@ CREATE POLICY "Members can delete own votes" ON votes FOR DELETE USING (user_id 
 CREATE POLICY "Admins can manage all votes" ON votes FOR ALL USING (is_admin_user());
 
 CREATE OR REPLACE VIEW public_idea_scores AS
-SELECT idea_id, COALESCE(SUM(vote_value), 0) AS score, COUNT(FILTER (WHERE vote_value = 1)) AS upvotes, COUNT(FILTER (WHERE vote_value = -1)) AS downvotes
+SELECT idea_id, COALESCE(SUM(vote_value), 0) AS score, COUNT(*) FILTER (WHERE vote_value = 1) AS upvotes, COUNT(*) FILTER (WHERE vote_value = -1) AS downvotes
 FROM votes GROUP BY idea_id;
 
 -- COMMENTS

@@ -1,15 +1,14 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
-import { use } from "react";
 
-export default function HomeContent({ searchParams }: { searchParams: Promise<{ category?: string; sort?: string; page?: string }> }) {
-  const params = use(searchParams);
-  return <FeedInner categoryId={params.category} sort={params.sort === "top" ? "top" : "newest"} page={Math.max(1, Number(params.page) || 1)} />;
-}
-
-async function FeedInner({ categoryId, sort, page }: { categoryId?: string; sort: string; page: number }) {
+export default async function HomeContent({ searchParams }: { searchParams: Promise<{ category?: string; sort?: string; page?: string }> }) {
+  const params = await searchParams;
+  const categoryId = params.category;
+  const sort = params.sort === "top" ? "top" : "newest";
+  const page = Math.max(1, Number(params.page) || 1);
   const limit = 20;
   const offset = (page - 1) * limit;
+
   const supabase = await createClient();
   const { data: categories } = await supabase.from("categories").select("id, name").eq("is_active", true).order("sort_order");
 
@@ -92,3 +91,4 @@ async function FeedInner({ categoryId, sort, page }: { categoryId?: string; sort
     </div>
   );
 }
+
