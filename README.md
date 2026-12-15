@@ -18,8 +18,9 @@ cp .env.example .env
 
 ## Supabase Dashboard Setup & Google OAuth
 
-1. **Authentication Providers**:
-   - Go to Supabase Dashboard → Authentication → Providers.
+1. **Authentication & Email Confirmation**:
+   - Go to Supabase Dashboard → Authentication → Providers / Email.
+   - **Email confirmation must be enabled** so that verified email status is enforced during invitation redemption.
    - Enable **Google**.
    - Enter your Google OAuth Client ID and Client Secret (obtained from Google Cloud Console).
    - Set Redirect URL to: `https://<your-project-ref>.supabase.co/auth/v1/callback` (or `http://localhost:3000/auth/callback` for local).
@@ -28,21 +29,8 @@ cp .env.example .env
    - Set Site URL to your application URL (e.g., `http://localhost:3000`).
    - Add Redirect URLs: `http://localhost:3000/auth/callback` and production equivalents.
 
-## Running with Docker
-
-### Development (Hot Reload)
-```bash
-docker compose -f docker-compose.dev.yml up
-```
-
-### Production (Standalone Build)
-Pass your public environment variables as build args:
-```bash
-docker compose build --build-arg NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co \
-                     --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key \
-                     --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000
-docker compose up
-```
+## Rate Limiter Limitation
+The built-in rate limiter uses an in-memory Map (`src/lib/rate-limit.ts`) and works correctly only on a single instance. In a multi-instance deployment (e.g., Docker Swarm, Kubernetes, Vercel), replace it with a Redis-backed rate limiter.
 
 ## Database Migrations
 
@@ -53,5 +41,7 @@ Migration SQL files in `/supabase/migrations/` (run in order):
 4. `004_helper_functions_and_triggers.sql`
 5. `005_rls_policies.sql`
 6. `006_promote_first_admin.sql` (edit email and run to promote admin)
+7. `007_invitations_enhancements.sql`
+
 
 

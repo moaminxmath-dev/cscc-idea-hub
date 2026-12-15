@@ -32,8 +32,9 @@ export async function GET(request: Request) {
 
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      // Validate redirect URL to prevent open redirect
-      const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
+      // Allowlist next path
+      const allowedNexts = ["/", "/register/complete"];
+      const safeNext = allowedNexts.includes(next) ? next : "/";
       return NextResponse.redirect(`${requestUrl.origin}${safeNext}`);
     }
   }
