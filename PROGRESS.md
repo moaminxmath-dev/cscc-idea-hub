@@ -34,7 +34,17 @@
 - No auto-profile creation on signup; profiles created upon invitation redemption in Step 4.
 
 ## Next Step
-- [ ] **Step 4: Invitations and membership**
+- [x] **Step 4: Invitations and membership**
+  - Created rate limiter module (`src/lib/rate-limit.ts`).
+  - Added migration `007_invitations_enhancements.sql` (`revoked_at` column, `redeem_invitation` secure SQL function with row locking, email verification check, and conflict rollback).
+  - Created server actions (`src/modules/invitations/actions.ts`) for token generation, hashing, creation, validation, redemption, and revocation.
+  - Built `/admin/invitations` management page and registration flow (`/register`, `/register/complete`).
+  - Created unit tests for invitation tokens (`src/modules/invitations/__tests__/token.test.ts`) and SQL test stubs (`supabase/tests/invitation_test.sql`).
+  - Updated `README.md` with Supabase email confirmation note and rate limiter limitation.
+
+## Next Step
+- [ ] **Step 5: Idea management: submit, categories, edit (new-version logic), soft delete, public feed, details**
+
 
 
 
