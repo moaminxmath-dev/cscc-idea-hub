@@ -45,7 +45,7 @@ Run-Step "Database Setup & Migrations" {
     # Setup stub auth
     Get-Content supabase/tests/setup_stub_auth.sql -Raw | docker exec -i ideahub-postgres psql -v ON_ERROR_STOP=1 -U postgres -d ideahub_test
 
-    # Apply migrations 001 to 011
+    # Apply all migrations in order
     $migrations = Get-ChildItem supabase/migrations/*.sql | Sort-Object Name
     foreach ($m in $migrations) {
         Write-Host "  Applying migration: $($m.Name)" -ForegroundColor DarkGray
@@ -68,6 +68,10 @@ Run-Step "Step 5 Idea Management Test Suite" {
 
 Run-Step "Step 6 Votes & Comments Test Suite" {
     Get-Content supabase/tests/votes_comments_test.sql -Raw | docker exec -i ideahub-postgres psql -v ON_ERROR_STOP=1 -U postgres -d ideahub_test
+}
+
+Run-Step "Step 7 Notifications & Profiles Test Suite" {
+    Get-Content supabase/tests/step7_notifications_test.sql -Raw | docker exec -i ideahub-postgres psql -v ON_ERROR_STOP=1 -U postgres -d ideahub_test
 }
 
 Write-Host "`n==========================================" -ForegroundColor Cyan

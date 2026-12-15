@@ -65,6 +65,17 @@ function createRateLimiter(options: RateLimitOptions) {
     },
   };
 }
+export function checkRateLimit(key: string, limit: number, windowMs: number): { success: boolean; remaining: number; resetAt: number } {
+  // Simple on-the-fly limiter or use default limiter cache
+  const result = defaultLimiter.check(key);
+  return { success: result.allowed, remaining: result.remaining, resetAt: result.resetAt };
+}
+
+const defaultLimiter = createRateLimiter({
+  limit: 10,
+  windowMs: 60_000,
+});
+
 
 export const invitationValidateLimiter = createRateLimiter({
   limit: 20,

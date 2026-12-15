@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import { getUnreadCount } from "@/modules/users/actions";
 
 export default async function HomeContent({ searchParams }: { searchParams: Promise<{ category?: string; sort?: string; page?: string }> }) {
   const params = await searchParams;
@@ -24,6 +25,7 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
   const { data: ideas, count } = await query;
   const totalPages = Math.ceil((count || 0) / limit);
   const { data: { user } } = await supabase.auth.getUser();
+  const unreadCount = user ? await getUnreadCount() : 0;
 
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 p-6 md:p-12">
@@ -35,9 +37,18 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
           </div>
           <div>
             {user ? (
-              <div className="flex gap-3">
+              <div className="flex items-center gap-3">
                 <Link href="/ideas/new" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Submit</Link>
-                <Link href="/me/ideas" className="text-sm font-medium hover:underline self-center">My Ideas</Link>
+                <Link href="/me/ideas" className="text-sm font-medium hover:underline">My Ideas</Link>
+                <Link href="/notifications" className="text-sm font-medium hover:underline flex items-center gap-1">
+                  Notifications
+                  {unreadCount > 0 && (
+                    <span className="bg-red-500 text-white text-xs px-1.5 py-0.2 rounded-full font-bold">
+                      {unreadCount}
+                    </span>
+                  )}
+                </Link>
+                <Link href="/settings" className="text-sm font-medium hover:underline">Settings</Link>
               </div>
             ) : (
               <Link href="/login" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Sign In</Link>
