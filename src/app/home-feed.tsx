@@ -1,0 +1,94 @@
+import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
+import { use } from "react";
+
+export default function HomeContent({ searchParams }: { searchParams: Promise<{ category?: string; sort?: string; page?: string }> }) {
+  const params = use(searchParams);
+  return <FeedInner categoryId={params.category} sort={params.sort === "top" ? "top" : "newest"} page={Math.max(1, Number(params.page) || 1)} />;
+}
+
+async function FeedInner({ categoryId, sort, page }: { categoryId?: string; sort: string; page: number }) {
+  const limit = 20;
+  const offset = (page - 1) * limit;
+  const supabase = await createClient();
+  const { data: categories } = await supabase.from("categories").select("id, name").eq("is_active", true).order("sort_order");
+
+  let query = supabase.from("public_idea_feed").select("*", { count: "exact" });
+  if (categoryId) query = query.eq("category_id", categoryId);
+  if (sort === "top") {
+    query = query.order("score", { ascending: false }).order("id", { ascending: true });
+  } else {
+    query = query.order("created_at", { ascending: false }).order("id", { ascending: true });
+  }
+  query = query.range(offset, offset + limit - 1);
+
+  const { data: ideas, count } = await query;
+  const totalPages = Math.ceil((count || 0) / limit);
+  const { data: { user } } = await supabase.auth.getUser();
+
+  return (
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 p-6 md:p-12">
+      <div className="max-w-4xl mx-auto space-y-8">
+        <header className="flex items-center justify-between border-b pb-6">
+          <div>
+            <h1 className="text-3xl font-bold">IdeaHub</h1>
+            <p className="text-sm text-zinc-500">CSCC Tech Department Community Ideas</p>
+          </div>
+          <div>
+            {user ? (
+              <div className="flex gap-3">
+                <Link href="/ideas/new" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Submit</Link>
+                <Link href="/me/ideas" className="text-sm font-medium hover:underline self-center">My Ideas</Link>
+              </div>
+            ) : (
+              <Link href="/login" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Sign In</Link>
+            )}
+          </div>
+        </header>
+
+        <div className="flex items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-4 rounded-xl border">
+          <div className="flex items-center gap-2 overflow-x-auto">
+            <Link href="/" className={`px-3 py-1.5 rounded-lg text-xs font-medium ${!categoryId ? "bg-zinc-900 text-white" : "bg-zinc-100 dark:bg-zinc-800"}`}>All</Link>
+            {categories?.map((cat) => (
+              <Link key={cat.id} href={`/?category=${cat.id}&sort=${sort}`} className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ${categoryId === cat.id ? "bg-zinc-900 text-white" : "bg-zinc-100 dark:bg-zinc-800"}`}>{cat.name}</Link>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 text-xs">
+            <span className="text-zinc-500">Sort:</span>
+            <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=newest`} className={sort === "newest" ? "font-bold text-emerald-600" : "hover:underline"}>Newest</Link>
+            <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=top`} className={sort === "top" ? "font-bold text-emerald-600" : "hover:underline"}>Top</Link>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {!ideas || ideas.length === 0 ? (
+            <div className="p-12 text-center text-zinc-500 bg-white dark:bg-zinc-900 rounded-xl border">No approved ideas found.</div>
+          ) : (
+            ideas.map((idea) => (
+              <div key={idea.id} className="rounded-xl border bg-white dark:bg-zinc-900 p-6 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded">{idea.category_name}</span>
+                  <span className="font-semibold">Score: {idea.score}</span>
+                </div>
+                <h2 className="text-xl font-semibold"><Link href={`/ideas/${idea.id}`} className="hover:underline">{idea.title}</Link></h2>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">{idea.description}</p>
+                <div className="flex items-center justify-between pt-2 text-xs text-zinc-500 border-t">
+                  <span>By {idea.author_display_name || idea.author_username} • {new Date(idea.created_at).toLocaleDateString()}</span>
+                  <Link href={`/ideas/${idea.id}`} className="font-medium text-emerald-600 hover:underline">View Details →</Link>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {totalPages > 1 && (
+          <div className="flex items-center justify-center gap-2 pt-4">
+            {page > 1 && <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=${sort}&page=${page - 1}`} className="px-4 py-2 rounded border text-sm">Previous</Link>}
+            <span className="text-sm text-zinc-500">Page {page} of {totalPages}</span>
+            {page < totalPages && <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=${sort}&page=${page + 1}`} className="px-4 py-2 rounded border text-sm">Next</Link>}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
