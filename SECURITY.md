@@ -18,6 +18,7 @@
 - Distributed key-value rate limiter state across multiple instances (in-memory rate limiter used for v1 single-instance).
 - Third-party OAuth provider edge cases (Google Cloud Auth configuration).
 - Advanced automated penetration testing / fuzzing.
+- **Double edit concurrency & Double vote upsert concurrency**: Not verified by automated test suite (concurrency.test.js currently encounters test environment mock/RLS context issues). Verified instead via manual transactional locking inspection (FOR UPDATE row locking in rchive_and_replace_idea RPC and UNIQUE (user_id, idea_id) constraint + ON CONFLICT upsert in otes).
 
 ## 4. Final Migration Run Order (Exact Sequence)
 Run these versioned migration files in order in the Supabase SQL editor:
@@ -60,3 +61,4 @@ Run these versioned migration files in order in the Supabase SQL editor:
 8. **Account Suspension**: As admin, go to `/admin/members`, suspend the member account with a reason.
 9. **Suspension Block Check**: Try accessing member features or voting as the suspended user — verify suspension notice and blocking.
 10. **Comment Moderation & Audit Log**: As admin, remove the comment on an idea (`/ideas/[id]`). Verify it is removed and recorded in `/admin/audit`.
+

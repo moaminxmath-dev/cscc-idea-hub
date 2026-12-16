@@ -45,7 +45,7 @@ Run-Step "Next.js Build" {
 
 # 2. Vitest Unit Tests
 Run-Step "Vitest Unit Tests" { 
-    npx vitest run src/modules/invitations/__tests__/token.test.ts
+    npx vitest run
     if ($LASTEXITCODE -ne 0) { throw "Vitest unit tests failed with exit code $LASTEXITCODE" }
 }
 
@@ -114,3 +114,5 @@ Write-Host "==========================================" -ForegroundColor Cyan
 if ($global:failedSuites -gt 0) {
     exit 1
 }
+
+
