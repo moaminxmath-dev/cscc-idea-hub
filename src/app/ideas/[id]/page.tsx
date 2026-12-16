@@ -1,12 +1,15 @@
-import { createClient } from "@/lib/supabase/server";
+﻿import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Suspense, use } from "react";
 
-async function IdeaContent({ id }: { id: string }) {
-  const supabase = await createClient();
+export const revalidate = 60; // 60 seconds revalidation for public idea details
 
-  const { data: idea, error } = await supabase
+async function IdeaContent({ id }: { id: string }) {
+  // Use public client for fetching public idea details & score (cookie-free, cacheable)
+  const publicClient = createPublicClient();
+  const { data: idea, error } = await publicClient
     .from("ideas")
     .select(`
       *,
@@ -20,7 +23,7 @@ async function IdeaContent({ id }: { id: string }) {
     notFound();
   }
 
-  const { data: scoreData } = await supabase
+  const { data: scoreData } = await publicClient
     .from("public_idea_scores")
     .select("score, upvotes, downvotes")
     .eq("idea_id", id)
@@ -28,6 +31,8 @@ async function IdeaContent({ id }: { id: string }) {
 
   const score = scoreData?.score || 0;
 
+  // Use authenticated client for personal/admin permission checks
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const isAuthor = user?.id === idea.author_id;
 
@@ -130,5 +135,3 @@ export default function IdeaDetailPage({
     </Suspense>
   );
 }
-
-

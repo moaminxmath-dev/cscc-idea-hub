@@ -69,6 +69,9 @@ export async function moderateIdea(ideaId: string, decision: 'approved' | 'rejec
     if (error) throw new Error(error.message);
     revalidatePath('/admin/ideas');
     revalidatePath('/');
+    revalidatePath('/admin/ideas');
+    revalidatePath('/');
+    revalidatePath('/ideas/' + ideaId);
     return { success: true };
 }
 
@@ -84,6 +87,9 @@ export async function setFeaturedIdea(ideaId: string, featured: boolean) {
     if (error) throw new Error(error.message);
     revalidatePath('/admin/ideas');
     revalidatePath('/');
+    revalidatePath('/admin/ideas');
+    revalidatePath('/');
+    revalidatePath('/ideas/' + ideaId);
     return { success: true };
 }
 

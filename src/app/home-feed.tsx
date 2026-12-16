@@ -1,6 +1,9 @@
-import { createClient } from "@/lib/supabase/server";
+﻿import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import Link from "next/link";
 import { getUnreadCount } from "@/modules/users/actions";
+
+export const revalidate = 60; // 60 seconds revalidation for public feed
 
 export default async function HomeContent({ searchParams }: { searchParams: Promise<{ category?: string; sort?: string; page?: string }> }) {
   const params = await searchParams;
@@ -10,10 +13,15 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
   const limit = 20;
   const offset = (page - 1) * limit;
 
-  const supabase = await createClient();
-  const { data: categories } = await supabase.from("categories").select("id, name").eq("is_active", true).order("sort_order");
+  // Use cookie-free public client for public cached data
+  const publicClient = createPublicClient();
+  const { data: categories } = await publicClient
+    .from("categories")
+    .select("id, name")
+    .eq("is_active", true)
+    .order("sort_order");
 
-  let query = supabase.from("public_idea_feed").select("*", { count: "exact" });
+  let query = publicClient.from("public_idea_feed").select("*", { count: "exact" });
   if (categoryId) query = query.eq("category_id", categoryId);
   if (sort === "top") {
     query = query.order("score", { ascending: false }).order("id", { ascending: true });
@@ -24,7 +32,10 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
 
   const { data: ideas, count } = await query;
   const totalPages = Math.ceil((count || 0) / limit);
-  const { data: { user } } = await supabase.auth.getUser();
+
+  // Use authenticated client only for personal/user state
+  const userClient = await createClient();
+  const { data: { user } } = await userClient.auth.getUser();
   const unreadCount = user ? await getUnreadCount() : 0;
 
   return (
@@ -102,4 +113,3 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
     </div>
   );
 }
-
