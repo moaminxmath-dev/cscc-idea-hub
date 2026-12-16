@@ -34,6 +34,24 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
 
                     <p className="text-gray-700 whitespace-pre-wrap bg-gray-50 p-4 rounded text-sm">{idea.description}</p>
 
+                    {idea.latest_review ? (
+                        <div className={`p-4 rounded-lg border text-sm ${
+                            idea.latest_review.ai_recommendation === 'approve' ? 'bg-green-50 border-green-200 text-green-900' :
+                            idea.latest_review.ai_recommendation === 'reject' ? 'bg-red-50 border-red-200 text-red-900' :
+                            'bg-amber-50 border-amber-200 text-amber-900'
+                        }`}>
+                            <div className="flex items-center justify-between font-semibold mb-1">
+                                <span>AI Recommendation: {idea.latest_review.ai_recommendation.toUpperCase()}</span>
+                                <span className="text-xs font-normal opacity-75">Model: {idea.latest_review.model_identifier}</span>
+                            </div>
+                            <p className="text-xs opacity-90">{idea.latest_review.ai_reason}</p>
+                        </div>
+                    ) : (
+                        <div className="p-3 rounded-lg border bg-gray-50 text-gray-500 text-xs italic">
+                            AI evaluation pending or unavailable.
+                        </div>
+                    )}
+
                     <div className="flex flex-wrap gap-3 pt-2 border-t">
                         <form action={async (formData) => {
                             'use server';

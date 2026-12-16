@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { evaluateIdeaWithAI } from "@/modules/ai-moderation/gemini";
 import { revalidatePath } from "next/cache";
 
 // Simple rate limiter for idea submission
@@ -53,6 +54,31 @@ export async function submitIdea(formData: { title: string; description: string;
 
   if (error) {
     return { success: false, error: error.message };
+  }
+
+  // Trigger AI Moderation evaluation asynchronously (never blocks submission)
+  try {
+    const adminClient = createAdminClient();
+    const { data: policy } = await adminClient
+      .from('moderation_policies')
+      .select('id, policy_text')
+      .eq('is_active', true)
+      .single();
+
+    if (policy) {
+      const evalResult = await evaluateIdeaWithAI(title, description, policy.policy_text);
+      await adminClient.from('moderation_reviews').insert({
+        idea_id: data.id,
+        policy_id: policy.id,
+        ai_recommendation: evalResult.recommendation,
+        ai_reason: evalResult.explanation,
+        model_provider: evalResult.modelProvider,
+        model_identifier: evalResult.modelIdentifier,
+        review_status: 'awaiting_admin',
+      });
+    }
+  } catch (aiErr) {
+    console.error('AI Moderation trigger failed:', aiErr);
   }
 
   revalidatePath("/");

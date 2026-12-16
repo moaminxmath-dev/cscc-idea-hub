@@ -31,7 +31,8 @@ export async function getModerationQueue(page = 1, limit = 20) {
         .select(`
             *,
             categories(name),
-            profiles!ideas_author_id_fkey(username, display_name)
+            profiles!ideas_author_id_fkey(username, display_name),
+            moderation_reviews(ai_recommendation, ai_reason, model_identifier, model_provider, created_at)
         `, { count: 'exact' })
         .eq('status', 'pending')
         .is('deleted_at', null)
@@ -39,7 +40,18 @@ export async function getModerationQueue(page = 1, limit = 20) {
         .range(offset, offset + limit - 1);
 
     if (error) throw new Error(error.message);
-    return { ideas: data || [], total: count || 0 };
+
+    // Sort reviews per idea by created_at DESC to pick the latest
+    const formatted = (data || []).map((idea: any) => {
+        const reviews = idea.moderation_reviews || [];
+        reviews.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+        return {
+            ...idea,
+            latest_review: reviews[0] || null,
+        };
+    });
+
+    return { ideas: formatted, total: count || 0 };
 }
 
 export async function moderateIdea(ideaId: string, decision: 'approved' | 'rejected', reason: string, rejectReason?: string) {
