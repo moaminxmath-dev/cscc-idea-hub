@@ -65,7 +65,7 @@ function createRateLimiter(options: RateLimitOptions) {
     },
   };
 }
-export function checkRateLimit(key: string, limit: number, windowMs: number): { success: boolean; remaining: number; resetAt: number } {
+export function checkRateLimit(key: string, _limit: number, _windowMs: number): { success: boolean; remaining: number; resetAt: number } {
   // Simple on-the-fly limiter or use default limiter cache
   const result = defaultLimiter.check(key);
   return { success: result.allowed, remaining: result.remaining, resetAt: result.resetAt };
@@ -87,11 +87,12 @@ export const invitationRedeemLimiter = createRateLimiter({
   windowMs: 60_000,
 });
 
-export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
+export function getClientIp(headersObj: Headers | Request): string {
+  const headers = 'headers' in headersObj ? headersObj.headers : headersObj;
+  const forwarded = headers.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0].trim();
 
-  const realIp = request.headers.get('x-real-ip');
+  const realIp = headers.get('x-real-ip');
   if (realIp) return realIp;
 
   return 'unknown';

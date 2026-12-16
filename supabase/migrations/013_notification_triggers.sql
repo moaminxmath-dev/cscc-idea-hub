@@ -1,4 +1,4 @@
--- ============================================================================
+﻿-- ============================================================================
 -- Migration: 013_notification_triggers.sql
 -- Description: SECURITY DEFINER triggers for automated in-app notifications
 -- Safe to re-run: Yes
@@ -9,7 +9,6 @@ CREATE OR REPLACE FUNCTION handle_idea_notification()
 RETURNS TRIGGER AS $$
 DECLARE
     v_msg TEXT;
-    v_admin_id UUID;
 BEGIN
     -- Only trigger when status changes
     IF TG_OP = 'UPDATE' AND OLD.status = NEW.status THEN

@@ -207,8 +207,8 @@ describe('IdeaHub Concurrency Tests (20 iterations each)', () => {
     try {
       const res = await setup.query(
         `INSERT INTO ideas (author_id, category_id, title, description, status)
-         VALUES ($1, $2, 'Vote Idea Conc', 'Description over twenty characters long for voting.', 'approved') RETURNING id;`,
-        [m1Id, catId]
+         VALUES ($1, $2, $3, 'Description over twenty characters long for voting.', 'approved') RETURNING id;`,
+        [m1Id, catId, 'Vote Idea Conc']
       );
       ideaId = res.rows[0].id;
     } finally {

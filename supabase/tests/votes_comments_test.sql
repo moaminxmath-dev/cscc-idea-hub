@@ -1,4 +1,4 @@
--- ============================================================================
+﻿-- ============================================================================
 -- IdeaHub SQL Tests: Votes and Comments Enforcement & RLS
 -- ============================================================================
 
@@ -29,12 +29,12 @@ BEGIN
         (v_suspended, 'suspended@example.com');
 
     INSERT INTO profiles (id, username, display_name, role, account_status) VALUES
-        (v_admin, 'admin_user', 'Admin', 'admin', 'active'),
-        (v_member1, 'member1', 'Member One', 'member', 'active'),
-        (v_member2, 'member2', 'Member Two', 'member', 'active'),
-        (v_suspended, 'suspended_user', 'Suspended', 'member', 'suspended');
+        (v_admin, 'admin_v6', 'Admin', 'admin', 'active'),
+        (v_member1, 'member1_v6', 'Member One', 'member', 'active'),
+        (v_member2, 'member2_v6', 'Member Two', 'member', 'active'),
+        (v_suspended, 'suspended_v6', 'Suspended', 'member', 'suspended');
 
-    INSERT INTO categories (id, name, sort_order) VALUES (v_cat_id, 'Test Category', 1);
+    INSERT INTO categories (id, name, sort_order) VALUES (v_cat_id, 'Test Category 6', 1);
 
     -- Set author context for insert
     PERFORM set_config('request.jwt.claims.sub', v_member1::text, true);
@@ -93,8 +93,9 @@ BEGIN
     IF v_c_edited IS NULL THEN RAISE EXCEPTION 'edited_at not set!'; END IF;
     RAISE NOTICE 'SUCCESS: edited_at set: %', v_c_edited;
 
-    -- Self-delete allowed
-    UPDATE comments SET deleted_at = NOW() WHERE id = v_c_id AND author_id = v_member2;
+    -- Self-delete allowed via RPC
+    PERFORM member_delete_comment(v_c_id);
+    RAISE NOTICE 'SUCCESS: Self-delete allowed.';
     RAISE NOTICE 'SUCCESS: Self-delete allowed.';
 
     -- Undelete blocked
@@ -116,6 +117,8 @@ BEGIN
 END $$;
 
 \echo '=== ALL VOTES AND COMMENTS TESTS PASSED ==='
+
+
 
 
 

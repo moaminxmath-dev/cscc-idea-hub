@@ -1,4 +1,4 @@
--- ============================================================================
+﻿-- ============================================================================
 -- Migration: 011_votes_comments_rls.sql
 -- Description: RLS policies for votes and comments, plus public comment views
 -- Safe to re-run: Yes
@@ -119,4 +119,5 @@ JOIN ideas i ON c.idea_id = i.id
 WHERE c.deleted_at IS NULL 
   AND i.status = 'approved' 
   AND i.deleted_at IS NULL;
+
 

@@ -4,6 +4,16 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 
+interface NotificationItem {
+  id: string;
+  user_id: string;
+  type: string;
+  message: string;
+  related_idea_id: string | null;
+  is_read: boolean;
+  created_at: string;
+}
+
 async function NotificationsContent({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const params = await searchParams;
   const page = Math.max(1, Number(params.page) || 1);
@@ -20,7 +30,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
   const totalPages = Math.ceil(total / limit);
 
   // Check which related ideas exist
-  const ideaIds = notifications.map((n: any) => n.related_idea_id).filter(Boolean);
+  const ideaIds = (notifications as NotificationItem[]).map((n) => n.related_idea_id).filter(Boolean) as string[];
   let existingIdeaIds = new Set<string>();
   if (ideaIds.length > 0) {
     const { data: foundIdeas } = await supabase
@@ -29,7 +39,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
       .in("id", ideaIds)
       .is("deleted_at", null);
     if (foundIdeas) {
-      existingIdeaIds = new Set(foundIdeas.map((i: any) => i.id));
+      existingIdeaIds = new Set(foundIdeas.map((i: { id: string }) => i.id));
     }
   }
 
@@ -42,7 +52,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
             <p className="text-sm text-zinc-500">Stay updated on your ideas and discussions</p>
           </div>
           <div className="flex items-center gap-4">
-            {notifications.some((n: any) => !n.is_read) && (
+            {(notifications as NotificationItem[]).some((n) => !n.is_read) && (
               <form action={async () => {
                 "use server";
                 await markAllNotificationsRead();
@@ -62,7 +72,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
               You have no notifications.
             </div>
           ) : (
-            notifications.map((n: any) => {
+            (notifications as NotificationItem[]).map((n) => {
               const hasIdea = n.related_idea_id && existingIdeaIds.has(n.related_idea_id);
 
               return (
