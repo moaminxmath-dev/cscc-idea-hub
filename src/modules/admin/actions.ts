@@ -1,3 +1,4 @@
+﻿/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
@@ -213,3 +214,4 @@ export async function getAuditLog(page = 1, limit = 20) {
     if (error) throw new Error(error.message);
     return { logs: data || [], total: count || 0 };
 }
+

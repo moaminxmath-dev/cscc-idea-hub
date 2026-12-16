@@ -1,10 +1,10 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+﻿import { connection } from 'next/server';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getPolicies, createPolicyVersion, activatePolicy } from '@/modules/ai-moderation/actions';
 import Link from 'next/link';
 
-export const dynamic = 'force-dynamic';
-
 export default async function AdminPoliciesPage() {
+    await connection();
     const policies = await getPolicies();
 
     return (
@@ -82,3 +82,6 @@ export default async function AdminPoliciesPage() {
         </main>
     );
 }
+
+
+

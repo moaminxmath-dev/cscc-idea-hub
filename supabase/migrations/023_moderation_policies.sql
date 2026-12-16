@@ -14,8 +14,8 @@ CREATE TABLE IF NOT EXISTS moderation_policies (
 );
 
 -- Ensure only one active policy at a time
-CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_policy 
-    ON moderation_policies (is_active) 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_policy
+    ON moderation_policies (is_active)
     WHERE is_active = TRUE;
 
 -- Enable RLS
@@ -26,11 +26,11 @@ DROP POLICY IF EXISTS "Admins can manage moderation policies" ON moderation_poli
 CREATE POLICY "Admins can manage moderation policies" ON moderation_policies
     FOR ALL TO authenticated
     USING (EXISTS (
-        SELECT 1 FROM profiles 
+        SELECT 1 FROM profiles
         WHERE id = auth.uid() AND role = 'admin' AND account_status = 'active'
     ))
     WITH CHECK (EXISTS (
-        SELECT 1 FROM profiles 
+        SELECT 1 FROM profiles
         WHERE id = auth.uid() AND role = 'admin' AND account_status = 'active'
     ));
 
@@ -40,11 +40,17 @@ CREATE POLICY "Public can view active moderation policy" ON moderation_policies
     FOR SELECT TO authenticated, anon
     USING (is_active = TRUE);
 
--- Seed default CSCC moderation policy (version 1, active)
-INSERT INTO moderation_policies (version, policy_text, is_active, created_by, activated_at)
-VALUES (
-    1,
-    'CSCC Tech Club Idea Moderation Policy v1
+-- Seed default CSCC moderation policy safely if an admin profile exists
+DO $$
+DECLARE
+    v_admin_id UUID;
+BEGIN
+    SELECT id INTO v_admin_id FROM profiles WHERE role = 'admin' ORDER BY created_at LIMIT 1;
+    IF v_admin_id IS NOT NULL THEN
+        INSERT INTO moderation_policies (version, policy_text, is_active, created_by, activated_at)
+        VALUES (
+            1,
+            'CSCC Tech Club Idea Moderation Policy v1
 
 SCOPE: This policy governs moderation of all ideas submitted to the CSCC IdeaHub platform.
 
@@ -66,7 +72,9 @@ DECISION FRAMEWORK:
 - NEEDS_REVIEW: Ambiguous, borderline, or requires human judgment.
 
 All decisions must include a clear explanation.',
-    TRUE,
-    (SELECT id FROM profiles WHERE role = 'admin' ORDER BY created_at LIMIT 1),
-    NOW()
-) ON CONFLICT (version) DO NOTHING;
+            TRUE,
+            v_admin_id,
+            NOW()
+        ) ON CONFLICT (version) DO NOTHING;
+    END IF;
+END $$;

@@ -1,3 +1,4 @@
+﻿import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any */
 import { getModerationQueue, moderateIdea, setFeaturedIdea } from '@/modules/admin/actions';
 import Link from 'next/link';
@@ -88,6 +89,7 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
 }
 
 export default async function AdminIdeasPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+    await connection();
     return (
         <main className="max-w-7xl mx-auto px-4 py-8">
             <div className="flex justify-between items-center mb-6">
@@ -95,7 +97,7 @@ export default async function AdminIdeasPage({ searchParams }: { searchParams: P
                     <h1 className="text-2xl font-bold">Moderation Queue</h1>
                     <p className="text-sm text-gray-600">Review pending submissions. AI recommendation: <span className="italic text-gray-500">Not available (Step 9)</span></p>
                 </div>
-                <Link href="/admin" className="text-blue-600 hover:underline text-sm">← Back to Dashboard</Link>
+                <Link href="/admin" className="text-blue-600 hover:underline text-sm">â† Back to Dashboard</Link>
             </div>
 
             <Suspense fallback={<div className="bg-white p-8 rounded-lg shadow text-center">Loading moderation queue...</div>}>
@@ -104,4 +106,7 @@ export default async function AdminIdeasPage({ searchParams }: { searchParams: P
         </main>
     );
 }
+
+
+
 

@@ -1,3 +1,4 @@
+﻿import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAuditLog } from '@/modules/admin/actions';
 import Link from 'next/link';
@@ -47,6 +48,7 @@ async function AuditLogContent({ searchParams }: { searchParams: Promise<{ page?
 }
 
 export default async function AdminAuditPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+    await connection();
     return (
         <main className="max-w-7xl mx-auto px-4 py-8">
             <div className="flex justify-between items-center mb-6">
@@ -54,7 +56,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                     <h1 className="text-2xl font-bold">Audit Log</h1>
                     <p className="text-sm text-gray-600">Secure insert-only record of administrative actions.</p>
                 </div>
-                <Link href="/admin" className="text-blue-600 hover:underline text-sm">← Back to Dashboard</Link>
+                <Link href="/admin" className="text-blue-600 hover:underline text-sm">â† Back to Dashboard</Link>
             </div>
 
             <Suspense fallback={<div className="bg-white p-8 rounded-lg shadow text-center">Loading audit log...</div>}>
@@ -63,3 +65,6 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
         </main>
     );
 }
+
+
+

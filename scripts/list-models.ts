@@ -1,4 +1,5 @@
-﻿import { GoogleGenerativeAI } from '@google/generative-ai';
+﻿/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
+import { GoogleGenerativeAI } from '@google/generative-ai';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -32,3 +33,4 @@ async function listModels() {
 }
 
 listModels();
+

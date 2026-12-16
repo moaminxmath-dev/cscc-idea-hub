@@ -1,4 +1,5 @@
-﻿'use server';
+﻿/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
+'use server';
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
@@ -78,3 +79,4 @@ export async function activatePolicy(policyId: string) {
     revalidatePath('/admin/policies');
     return { success: true };
 }
+

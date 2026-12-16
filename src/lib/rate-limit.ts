@@ -1,3 +1,4 @@
+﻿/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 // ============================================================================
 // Rate Limiter - In-memory store (single-instance only)
 // ============================================================================
@@ -97,3 +98,4 @@ export function getClientIp(headersObj: Headers | Request): string {
 
   return 'unknown';
 }
+

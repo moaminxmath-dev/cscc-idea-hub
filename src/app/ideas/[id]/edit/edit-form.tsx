@@ -3,6 +3,7 @@
 import { useState, useEffect, use } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { editIdea } from "@/modules/ideas/actions";
+import AIAssistButton from "@/components/ai-assist-button";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -140,6 +141,7 @@ export default function EditIdeaForm({ params }: { params: Promise<{ id: string 
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
+              <AIAssistButton text={description} onAccept={(newText) => setDescription(newText)} />
             </div>
 
             <button
