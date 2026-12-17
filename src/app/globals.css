@@ -114,3 +114,14 @@
   button { min-height: 40px; padding: 8px 16px; border-radius: var(--radius-field); font-weight: 500; }
   input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea { min-height: 42px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-field); background: var(--surface); color: var(--foreground); }
 }
+/* Motion: transform and opacity only */
+.btn, a.chip { white-space: nowrap; }
+.space-y-4 > *, .space-y-6 > .card, .grid > .card, tbody > tr { animation: fadeRise var(--base) ease-out backwards; }
+:is(.space-y-4, .space-y-6, .grid, tbody) > :nth-child(2) { animation-delay: 50ms; }
+:is(.space-y-4, .space-y-6, .grid, tbody) > :nth-child(3) { animation-delay: 100ms; }
+:is(.space-y-4, .space-y-6, .grid, tbody) > :nth-child(n+4) { animation-delay: 150ms; }
+.chip, .btn svg { transition: transform var(--fast); }
+.chip:hover, .btn:hover { transform: translateY(-2px); }
+.btn:active, .chip:active { transform: scale(.95); }
+.btn:hover svg { transform: rotate(20deg); }
+@media (prefers-reduced-motion: reduce) { .btn:hover, .chip:hover, .card-hover:hover, .btn:hover svg { transform: none; } }

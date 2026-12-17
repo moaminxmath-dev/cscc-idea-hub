@@ -50,13 +50,13 @@ function LoginForm() {
   };
 
   return (
-    <div className="card w-full space-y-6">
+    <div className="card w-full space-y-6 max-w-md">
       <div className="text-center space-y-2">
         <div className="flex justify-center"><Logo /></div>
         <h1 className="text-2xl font-bold tracking-tight text-ink">
           Sign in to IdeaHub
         </h1>
-        <p className="text-sm text-muted ">
+        <p className="text-sm text-muted">
           Enter your credentials or continue with Google
         </p>
       </div>
@@ -77,7 +77,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="input !w-auto"
+            className="input w-full"
             placeholder="you@example.com"
           />
         </div>
@@ -99,7 +99,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input !w-auto"
+            className="input w-full"
             placeholder="••••••••"
           />
         </div>
@@ -114,9 +114,9 @@ function LoginForm() {
       </form>
 
       <div className="relative flex py-2 items-center">
-        <div className="flex-grow border-t border-border "></div>
+        <div className="flex-grow border-t border-border"></div>
         <span className="flex-shrink mx-4 text-xs uppercase text-muted">Or</span>
-        <div className="flex-grow border-t border-border "></div>
+        <div className="flex-grow border-t border-border"></div>
       </div>
 
       <button

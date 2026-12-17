@@ -1,4 +1,4 @@
-﻿import Logo from '@/components/logo';
+import Logo from '@/components/logo';
 import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import Link from "next/link";
@@ -53,8 +53,8 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
 
   return (
     <div className="min-h-screen bg-background text-foreground p-6 md:p-12 animate-fade-rise">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-border pb-6 gap-4">
+      <div className="max-w-5xl mx-auto space-y-8">
+        <header className="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-border pb-6 gap-4">
           <div className="flex items-center gap-4">
             <div className="flex-shrink-0">
               <Logo />
@@ -96,7 +96,7 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
         </header>
 
         <div className="card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 !p-4">
-          <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
             <Link href="/" className={`chip ${!categoryId ? "chip-active" : ""}`}>All</Link>
             {categories?.map((cat) => (
               <Link key={cat.id} href={`/?category=${cat.id}&sort=${sort}`} className={`chip ${categoryId === cat.id ? "chip-active" : ""}`}>{cat.name}</Link>
@@ -112,7 +112,7 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
 
         <div className="space-y-4">
           {!ideas || ideas.length === 0 ? (
-            <div className="card text-center space-y-3 flex flex-col items-center justify-center">
+            <div className="card text-center space-y-3 flex flex-col items-center justify-center p-12">
               <Logo />
               <p>No approved ideas found. Be the first to submit one!</p>
             </div>

@@ -1,4 +1,4 @@
-﻿import { connection } from 'next/server';
+import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getAuditLog } from '@/modules/admin/actions';
 import Link from 'next/link';
@@ -10,7 +10,7 @@ async function AuditLogContent({ searchParams }: { searchParams: Promise<{ page?
     const { logs } = await getAuditLog(page, 20);
 
     return (
-        <div className="card">
+        <div className="card overflow-hidden">
             <table className="table min-w-full divide-y divide-border">
                 <thead className="bg-surface-subtle">
                     <tr>

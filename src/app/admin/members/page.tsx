@@ -1,4 +1,4 @@
-﻿import { connection } from 'next/server';
+import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getMembers, suspendMember, restoreMember } from '@/modules/admin/actions';
 import Link from 'next/link';
@@ -13,7 +13,7 @@ async function MembersTableContent({ searchParams }: { searchParams: Promise<{ s
     const { members } = await getMembers(search, status, page, 20);
 
     return (
-        <div className="card">
+        <div className="card overflow-hidden">
             <table className="table min-w-full divide-y divide-border">
                 <thead className="bg-surface-subtle">
                     <tr>
@@ -81,7 +81,7 @@ async function MemberManagementPageContent({ searchParams }: { searchParams: Pro
                 <Link href="/admin" className="text-accent-dark hover:underline text-sm">← Back to Dashboard</Link>
             </div>
 
-            <form method="GET" className="card flex gap-4 !p-4">
+            <form method="GET" className="card flex gap-4 !p-4 mb-6">
                 <input type="text" name="search" defaultValue={search} placeholder="Search by username..." className="input flex-1" />
                 <select name="status" defaultValue={status} className="input !w-auto">
                     <option value="all">All Statuses</option>

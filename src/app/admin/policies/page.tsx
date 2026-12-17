@@ -1,4 +1,4 @@
-﻿import { connection } from 'next/server';
+import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { getPolicies, createPolicyVersion, activatePolicy } from '@/modules/ai-moderation/actions';
 import Link from 'next/link';
@@ -18,7 +18,7 @@ export default async function AdminPoliciesPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="card">
+                <div className="card lg:col-span-1">
                     <h2 className="text-lg font-semibold mb-4">Create New Policy Version</h2>
                     <form action={async (formData) => {
                         'use server';
@@ -34,7 +34,7 @@ export default async function AdminPoliciesPage() {
                                 rows={10} 
                                 required
                                 placeholder="Enter moderation policy guidelines..." 
-                                className="input font-mono text-sm"
+                                className="input font-mono text-sm w-full"
                             />
                         </div>
                         <button type="submit" className="btn btn-primary w-full">
@@ -43,7 +43,7 @@ export default async function AdminPoliciesPage() {
                     </form>
                 </div>
 
-                <div className="card space-y-4">
+                <div className="card space-y-4 lg:col-span-2">
                     <h2 className="text-lg font-semibold">Policy History & Versions</h2>
                     {policies.length === 0 ? (
                         <p className="text-muted text-sm">No policies defined.</p>
@@ -72,7 +72,7 @@ export default async function AdminPoliciesPage() {
                                         )}
                                     </div>
                                     <p className="text-xs text-muted mb-2">Created by @{p.profiles?.username || 'admin'} on {new Date(p.created_at).toLocaleString()}</p>
-                                    <pre className="card">{p.policy_text}</pre>
+                                    <pre className="card overflow-y-auto">{p.policy_text}</pre>
                                 </div>
                             ))}
                         </div>

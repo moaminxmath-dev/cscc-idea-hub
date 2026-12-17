@@ -1,4 +1,4 @@
-﻿import Logo from '@/components/logo';
+import Logo from '@/components/logo';
 import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any */
 import { getModerationQueue, moderateIdea, setFeaturedIdea } from '@/modules/admin/actions';
@@ -13,7 +13,7 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
 
     if (ideas.length === 0) {
         return (
-            <div className="card text-center">
+            <div className="card text-center p-12">
                 No pending ideas in the moderation queue.
             </div>
         );

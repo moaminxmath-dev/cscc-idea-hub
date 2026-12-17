@@ -53,7 +53,7 @@ export default function EditIdeaForm({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
-      <div className="card w-full space-y-6">
+      <div className="card w-full space-y-6 max-w-xl">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold tracking-tight text-ink">
             Edit Idea {initialIdea.status === "approved" ? "(Will create new version)" : ""}
@@ -78,7 +78,7 @@ export default function EditIdeaForm({
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="input !w-auto"
+                className="input w-full"
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id} className="">
@@ -99,7 +99,7 @@ export default function EditIdeaForm({
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="input !w-auto"
+                className="input w-full"
               />
             </div>
 
@@ -114,7 +114,7 @@ export default function EditIdeaForm({
                 rows={6}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="input !w-auto"
+                className="input w-full"
               />
               <AIAssistButton text={description} onAccept={(newText) => setDescription(newText)} />
             </div>

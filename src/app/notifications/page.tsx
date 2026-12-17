@@ -68,7 +68,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
 
         <div className="space-y-3">
           {notifications.length === 0 ? (
-            <div className="card text-center">
+            <div className="card text-center p-12">
               You have no notifications.
             </div>
           ) : (

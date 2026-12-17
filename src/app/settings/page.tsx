@@ -48,7 +48,7 @@ async function SettingsContent() {
                   type="text"
                   disabled
                   value={profile?.username || ""}
-                  className="input opacity-70 cursor-not-allowed"
+                  className="input opacity-70 cursor-not-allowed w-full"
                 />
               </div>
 
@@ -61,7 +61,7 @@ async function SettingsContent() {
                   required
                   minLength={2}
                   maxLength={50}
-                  className="input"
+                  className="input w-full"
                 />
               </div>
 
@@ -71,7 +71,7 @@ async function SettingsContent() {
                   type="email"
                   disabled
                   value={user.email || ""}
-                  className="input opacity-70 cursor-not-allowed"
+                  className="input opacity-70 cursor-not-allowed w-full"
                 />
               </div>
 
@@ -102,7 +102,7 @@ async function SettingsContent() {
                     name="new_password"
                     required
                     minLength={6}
-                    className="input"
+                    className="input w-full"
                   />
                 </div>
                 <button

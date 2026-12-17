@@ -1,4 +1,4 @@
-﻿import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Suspense, use } from "react";
@@ -182,7 +182,7 @@ async function IdeaContent({ id }: { id: string }) {
                 required
                 rows={3}
                 placeholder="Share constructive feedback..."
-                className="input !w-auto"
+                className="input w-full"
               />
               <button
                 type="submit"

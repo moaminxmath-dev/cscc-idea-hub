@@ -73,17 +73,17 @@ function RegisterContent() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
-      <div className="card w-full space-y-6">
+      <div className="card w-full space-y-6 max-w-md">
         <div className="flex justify-center"><Logo /></div>
         <h1 className="text-2xl font-bold text-center">Join IdeaHub</h1>
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label className="block text-sm mb-1">Email</label>
-            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="input" />
+            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="input w-full" />
           </div>
           <div>
             <label className="block text-sm mb-1">Password</label>
-            <input type="password" required value={password} onChange={e => setPassword(e.target.value)} className="input" />
+            <input type="password" required value={password} onChange={e => setPassword(e.target.value)} className="input w-full" />
           </div>
           <button type="submit" className="btn btn-primary w-full">Create Account</button>
         </form>

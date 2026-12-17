@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Logo from '@/components/logo';
 import { useState, useEffect } from "react";
@@ -59,7 +59,7 @@ export default function NewIdeaPage() {
       <div className="absolute top-6 right-6">
         <ThemeToggle />
       </div>
-      <div className="card w-full space-y-6">
+      <div className="card w-full space-y-6 max-w-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex-shrink-0">
@@ -88,7 +88,7 @@ export default function NewIdeaPage() {
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="input !w-auto"
+              className="input w-full"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id} className="bg-surface text-foreground">
@@ -110,7 +110,7 @@ export default function NewIdeaPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Weekly Tech Workshop"
-              className="input !w-auto"
+              className="input w-full"
             />
           </div>
 
@@ -126,7 +126,7 @@ export default function NewIdeaPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe your idea in detail..."
-              className="input !w-auto"
+              className="input w-full"
             />
             <AIAssistButton text={description} onAccept={(newText) => setDescription(newText)} />
           </div>
