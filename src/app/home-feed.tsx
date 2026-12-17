@@ -54,9 +54,14 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 p-6 md:p-12">
       <div className="max-w-4xl mx-auto space-y-8">
         <header className="flex items-center justify-between border-b pb-6">
-          <div>
-            <h1 className="text-3xl font-bold">IdeaHub</h1>
-            <p className="text-sm text-zinc-500">CSCC Tech Department Community Ideas</p>
+          <div className="flex items-center gap-4">
+            <div className="relative h-12 w-12 rounded-xl overflow-hidden shadow border border-emerald-500/20 bg-white flex-shrink-0">
+              <img src="/CSCClogo_light.jpg" alt="CSCC Logo" className="h-full w-full object-cover" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight">CSCC IdeaHub</h1>
+              <p className="text-sm text-zinc-500">Computer Science Coding Club Community Ideas</p>
+            </div>
           </div>
           <div>
             {user ? (
