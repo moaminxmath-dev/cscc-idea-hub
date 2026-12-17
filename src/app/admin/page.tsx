@@ -61,6 +61,14 @@ async function AdminDashboardContent() {
                     <h2 className="text-xl font-semibold mb-2">Audit Log</h2>
                     <p className="text-gray-600 text-sm">Inspect secure insert-only records of all administrative actions.</p>
                 </Link>
+                <Link href="/admin/policies" className="bg-white p-6 rounded-lg shadow border hover:shadow-md transition">
+                    <h2 className="text-xl font-semibold mb-2">Policy Settings</h2>
+                    <p className="text-gray-600 text-sm">Manage AI moderation policies and versioning rules.</p>
+                </Link>
+                <Link href="/admin/invitations" className="bg-white p-6 rounded-lg shadow border hover:shadow-md transition">
+                    <h2 className="text-xl font-semibold mb-2">Invitations</h2>
+                    <p className="text-gray-600 text-sm">Send invitation links and manage registration codes.</p>
+                </Link>
             </div>
         </main>
     );
