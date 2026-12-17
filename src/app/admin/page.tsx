@@ -48,7 +48,7 @@ async function AdminDashboardContent() {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
                 <Link href="/admin/ideas" className="bg-white p-6 rounded-lg shadow border hover:shadow-md transition">
                     <h2 className="text-xl font-semibold mb-2">Moderation Queue</h2>
                     <p className="text-gray-600 text-sm">Review, approve, or reject pending idea submissions.</p>
