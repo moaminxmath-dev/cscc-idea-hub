@@ -1,31 +1,39 @@
 ﻿/** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  darkMode: ['selector', '[data-theme=\"dark\"]'],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        primary: "var(--primary)",
-        "primary-dark": "var(--primary-dark)",
-        "primary-light": "var(--primary-light)",
-        zinc: {
-          50: "#fdfdfd",
-          100: "#f3f4f6",
-          200: "#e5e7eb",
-          300: "#d1d5db",
-          400: "#9ca3af",
-          500: "#6b7280",
-          600: "#4b5563",
-          700: "#374151",
-          800: "#1f2937",
-          900: "#111827",
-          950: "#090d16",
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        accent: 'var(--accent)',
+        'accent-dark': 'var(--accent-dark)',
+        surface: 'var(--surface)',
+        'surface-subtle': 'var(--surface-subtle)',
+        border: 'var(--border-color)',
+        success: {
+          DEFAULT: 'var(--success-text)',
+          bg: 'var(--success-bg)',
         },
+        warning: {
+          DEFAULT: 'var(--warning-text)',
+          bg: 'var(--warning-bg)',
+        },
+        danger: {
+          DEFAULT: 'var(--danger-text)',
+          bg: 'var(--danger-bg)',
+        },
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
       },
     },
   },

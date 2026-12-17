@@ -1,35 +1,111 @@
 ﻿@import "tailwindcss";
 
 :root {
-  --background: #fdfdfd;
-  --foreground: #111827;
-  --primary: #059669;
-  --primary-dark: #047857;
-  --primary-light: #10b981;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #1D5FD1;
+  --primary-soft: #eff6ff;
+  --primary-dark: #1e40af;
+  --accent: #64A0FF;
+  --accent-soft: #dbeafe;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border-color: #cbd5e1;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef9c3;
+  --warning-text: #854d0e;
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+  --ink: #020617;
+  --muted: #64748b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-primary-light: var(--primary-light);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #090d16;
-    --foreground: #f3f4f6;
-    --primary: #10b981;
-    --primary-dark: #059669;
-    --primary-light: #34d399;
-  }
+[data-theme="dark"] {
+  --background: #090d16;
+  --foreground: #f8fafc;
+  --primary: #64A0FF;
+  --primary-soft: #1e293b;
+  --primary-dark: #3b82f6;
+  --accent: #64A0FF;
+  --accent-soft: #1e293b;
+  --surface: #111827;
+  --surface-subtle: #1f2937;
+  --border-color: #374151;
+  --success-bg: #064e3b;
+  --success-text: #a7f3d0;
+  --warning-bg: #78350f;
+  --warning-text: #fde68a;
+  --danger-bg: #7f1d1d;
+  --danger-text: #fca5a5;
+  --ink: #f8fafc;
+  --muted: #9ca3af;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  color: var(--ink);
+}
+
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
+  color: var(--foreground);
+}
+
+button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input, select, textarea {
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

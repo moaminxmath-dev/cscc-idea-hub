@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -6,6 +6,7 @@ import { submitIdea } from "@/modules/ideas/actions";
 import AIAssistButton from "@/components/ai-assist-button";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
 
 interface Category {
   id: string;
@@ -53,35 +54,43 @@ export default function NewIdeaPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-6">
-      <div className="w-full max-w-xl space-y-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background text-foreground p-6 animate-fade-rise">
+      <div className="absolute top-6 right-6">
+        <ThemeToggle />
+      </div>
+      <div className="w-full max-w-xl space-y-6 rounded-xl border border-border bg-surface p-8 shadow-sm">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Submit New Idea
-          </h1>
-          <Link href="/" className="text-sm font-medium text-emerald-600 hover:underline">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-lg overflow-hidden border border-border bg-surface flex items-center justify-center p-1">
+              <img src="/CSCClogo_light.jpg" alt="CSCC Logo" className="h-full w-full object-cover" />
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-ink dark:text-foreground">
+              Submit New Idea
+            </h1>
+          </div>
+          <Link href="/" className="text-sm font-medium text-accent-dark dark:text-accent hover:underline">
             ← Back to Home
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-lg bg-red-50 dark:bg-red-950/50 p-3 text-sm text-red-600 dark:text-red-400">
+          <div className="rounded-lg bg-danger-bg border border-danger/35 p-3 text-sm text-danger font-medium">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Category
             </label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
             >
               {categories.map((cat) => (
-                <option key={cat.id} value={cat.id} className="dark:bg-zinc-900">
+                <option key={cat.id} value={cat.id} className="bg-surface text-foreground">
                   {cat.name}
                 </option>
               ))}
@@ -89,7 +98,7 @@ export default function NewIdeaPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Title (5–120 characters)
             </label>
             <input
@@ -100,12 +109,12 @@ export default function NewIdeaPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Weekly Tech Workshop"
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+            <label className="block text-sm font-medium text-foreground mb-1">
               Description (20–5000 characters, plain text)
             </label>
             <textarea
@@ -116,7 +125,7 @@ export default function NewIdeaPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe your idea in detail..."
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
             />
             <AIAssistButton text={description} onAccept={(newText) => setDescription(newText)} />
           </div>
@@ -124,7 +133,7 @@ export default function NewIdeaPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 px-4 text-sm transition-colors disabled:opacity-50"
+            className="w-full rounded-lg bg-accent-dark text-white font-medium py-2.5 px-4 text-sm hover:opacity-95 transition-opacity disabled:opacity-50 shadow-sm"
           >
             {loading ? "Submitting..." : "Submit Idea"}
           </button>

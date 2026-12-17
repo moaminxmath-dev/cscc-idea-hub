@@ -2,6 +2,7 @@
 import { createPublicClient } from "@/lib/supabase/public";
 import Link from "next/link";
 import { getUnreadCount } from "@/modules/users/actions";
+import ThemeToggle from "@/components/theme-toggle";
 
 export const revalidate = 60; // 60 seconds revalidation for public feed
 
@@ -37,7 +38,6 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
   const userClient = await createClient();
   const { data: { user } } = await userClient.auth.getUser();
   
-  // Check if user is an active admin on the server
   let isAdmin = false;
   if (user) {
     const { data: profile } = await userClient
@@ -51,73 +51,82 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
   const unreadCount = user ? await getUnreadCount() : 0;
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 p-6 md:p-12">
+    <div className="min-h-screen bg-background text-foreground p-6 md:p-12 animate-fade-rise">
       <div className="max-w-4xl mx-auto space-y-8">
-        <header className="flex items-center justify-between border-b pb-6">
+        <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-border pb-6 gap-4">
           <div className="flex items-center gap-4">
-            <div className="relative h-12 w-12 rounded-xl overflow-hidden shadow border border-emerald-500/20 bg-white flex-shrink-0">
+            <div className="h-12 w-12 rounded-xl overflow-hidden shadow-sm border border-border bg-surface flex items-center justify-center flex-shrink-0">
               <img src="/CSCClogo_light.jpg" alt="CSCC Logo" className="h-full w-full object-cover" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">CSCC IdeaHub</h1>
-              <p className="text-sm text-zinc-500">Computer Science Coding Club Community Ideas</p>
+              <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-foreground">CSCC IdeaHub</h1>
+              <p className="text-sm text-muted">Computer Science Coding Club Community Ideas</p>
             </div>
           </div>
-          <div>
+          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+            <ThemeToggle />
             {user ? (
               <div className="flex items-center gap-3">
                 {isAdmin && (
-                  <Link href="/admin" className="rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-3 py-2 text-sm font-medium hover:opacity-90 transition-opacity">
+                  <Link href="/admin" className="rounded-lg bg-accent-dark text-white px-3 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm">
                     Admin
                   </Link>
                 )}
-                <Link href="/ideas/new" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Submit</Link>
-                <Link href="/me/ideas" className="text-sm font-medium hover:underline">My Ideas</Link>
-                <Link href="/notifications" className="text-sm font-medium hover:underline flex items-center gap-1">
+                <Link href="/ideas/new" className="rounded-lg bg-accent-dark text-white px-4 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm">
+                  Submit Idea
+                </Link>
+                <Link href="/me/ideas" className="text-sm font-medium text-muted hover:text-foreground transition-colors">My Ideas</Link>
+                <Link href="/notifications" className="text-sm font-medium text-muted hover:text-foreground transition-colors flex items-center gap-1 relative">
                   Notifications
                   {unreadCount > 0 && (
-                    <span className="bg-red-500 text-white text-xs px-1.5 py-0.2 rounded-full font-bold">
+                    <span className="bg-danger text-white text-xs px-1.5 py-0.2 rounded-full font-bold">
                       {unreadCount}
                     </span>
                   )}
                 </Link>
-                <Link href="/settings" className="text-sm font-medium hover:underline">Settings</Link>
+                <Link href="/settings" className="text-sm font-medium text-muted hover:text-foreground transition-colors">Settings</Link>
               </div>
             ) : (
-              <Link href="/login" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Sign In</Link>
+              <Link href="/login" className="rounded-lg bg-accent-dark text-white px-4 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm">
+                Sign In
+              </Link>
             )}
           </div>
         </header>
 
-        <div className="flex items-center justify-between gap-4 bg-white dark:bg-zinc-900 p-4 rounded-xl border">
-          <div className="flex items-center gap-2 overflow-x-auto">
-            <Link href="/" className={`px-3 py-1.5 rounded-lg text-xs font-medium ${!categoryId ? "bg-zinc-900 text-white" : "bg-zinc-100 dark:bg-zinc-800"}`}>All</Link>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface p-4 rounded-xl border border-border shadow-sm">
+          <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+            <Link href="/" className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${!categoryId ? "bg-accent-dark text-white shadow-sm" : "bg-surface-subtle text-muted hover:text-foreground"}`}>All</Link>
             {categories?.map((cat) => (
-              <Link key={cat.id} href={`/?category=${cat.id}&sort=${sort}`} className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ${categoryId === cat.id ? "bg-zinc-900 text-white" : "bg-zinc-100 dark:bg-zinc-800"}`}>{cat.name}</Link>
+              <Link key={cat.id} href={`/?category=${cat.id}&sort=${sort}`} className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${categoryId === cat.id ? "bg-accent-dark text-white shadow-sm" : "bg-surface-subtle text-muted hover:text-foreground"}`}>{cat.name}</Link>
             ))}
           </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-zinc-500">Sort:</span>
-            <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=newest`} className={sort === "newest" ? "font-bold text-emerald-600" : "hover:underline"}>Newest</Link>
-            <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=top`} className={sort === "top" ? "font-bold text-emerald-600" : "hover:underline"}>Top</Link>
+          <div className="flex items-center gap-2 text-xs self-end sm:self-center">
+            <span className="text-muted">Sort:</span>
+            <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=newest`} className={sort === "newest" ? "font-bold text-accent-dark dark:text-accent" : "text-muted hover:text-foreground"}>Newest</Link>
+            <span className="text-muted">•</span>
+            <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=top`} className={sort === "top" ? "font-bold text-accent-dark dark:text-accent" : "text-muted hover:text-foreground"}>Top</Link>
           </div>
         </div>
 
         <div className="space-y-4">
           {!ideas || ideas.length === 0 ? (
-            <div className="p-12 text-center text-zinc-500 bg-white dark:bg-zinc-900 rounded-xl border">No approved ideas found.</div>
+            <div className="p-12 text-center text-muted bg-surface rounded-xl border border-border flex flex-col items-center justify-center space-y-3">
+              <img src="/CSCClogo_light.jpg" alt="Empty" className="h-16 w-16 opacity-40 object-cover rounded-lg" />
+              <p>No approved ideas found. Be the first to submit one!</p>
+            </div>
           ) : (
             ideas.map((idea) => (
-              <div key={idea.id} className="rounded-xl border bg-white dark:bg-zinc-900 p-6 space-y-3 shadow-sm">
+              <div key={idea.id} className="rounded-xl border border-border bg-surface p-6 space-y-3 shadow-sm hover:border-accent transition-all duration-200">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded">{idea.category_name}</span>
-                  <span className="font-semibold">Score: {idea.score}</span>
+                  <span className="font-medium bg-surface-subtle text-muted px-2.5 py-1 rounded-md border border-border">{idea.category_name}</span>
+                  <span className="font-bold text-accent-dark dark:text-accent">Score: {idea.score}</span>
                 </div>
-                <h2 className="text-xl font-semibold"><Link href={`/ideas/${idea.id}`} className="hover:underline">{idea.title}</Link></h2>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">{idea.description}</p>
-                <div className="flex items-center justify-between pt-2 text-xs text-zinc-500 border-t">
-                  <span>By {idea.author_display_name || idea.author_username} • {new Date(idea.created_at).toLocaleDateString()}</span>
-                  <Link href={`/ideas/${idea.id}`} className="font-medium text-emerald-600 hover:underline">View Details →</Link>
+                <h2 className="text-xl font-semibold"><Link href={`/ideas/${idea.id}`} className="hover:text-accent-dark dark:hover:text-accent transition-colors">{idea.title}</Link></h2>
+                <p className="text-sm text-muted line-clamp-2">{idea.description}</p>
+                <div className="flex items-center justify-between pt-3 text-xs text-muted border-t border-border">
+                  <span>By <strong className="text-foreground">{idea.author_display_name || idea.author_username}</strong> • {new Date(idea.created_at).toLocaleDateString()}</span>
+                  <Link href={`/ideas/${idea.id}`} className="font-medium text-accent-dark dark:text-accent hover:underline">View Details →</Link>
                 </div>
               </div>
             ))
@@ -126,9 +135,9 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
 
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-2 pt-4">
-            {page > 1 && <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=${sort}&page=${page - 1}`} className="px-4 py-2 rounded border text-sm">Previous</Link>}
-            <span className="text-sm text-zinc-500">Page {page} of {totalPages}</span>
-            {page < totalPages && <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=${sort}&page=${page + 1}`} className="px-4 py-2 rounded border text-sm">Next</Link>}
+            {page > 1 && <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=${sort}&page=${page - 1}`} className="px-4 py-2 rounded-lg border border-border bg-surface text-sm font-medium hover:bg-surface-subtle transition-colors">Previous</Link>}
+            <span className="text-sm text-muted">Page {page} of {totalPages}</span>
+            {page < totalPages && <Link href={`/?${categoryId ? `category=${categoryId}&` : ""}sort=${sort}&page=${page + 1}`} className="px-4 py-2 rounded-lg border border-border bg-surface text-sm font-medium hover:bg-surface-subtle transition-colors">Next</Link>}
           </div>
         )}
       </div>
