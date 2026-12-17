@@ -4,11 +4,11 @@
 -- Safe to re-run: Yes (does nothing if email/user does not exist)
 -- ============================================================================
 
-/*
+
 -- UNCOMMENT AND EDIT THE EMAIL BELOW TO PROMOTE THE FIRST ADMIN:
 DO $$
 DECLARE
-    target_email TEXT := 'admin@example.com';
+    target_email TEXT := 'amin309@gmail.com';
     target_user_id UUID;
 BEGIN
     SELECT id INTO target_user_id
@@ -26,4 +26,4 @@ BEGIN
         RAISE NOTICE 'No auth user found with email %', target_email;
     END IF;
 END $$;
-*/
+

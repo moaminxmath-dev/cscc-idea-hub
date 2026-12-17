@@ -2,11 +2,6 @@
 // ============================================================================
 // Rate Limiter - In-memory store (single-instance only)
 // ============================================================================
-// NOTE: This implementation uses an in-memory Map and works correctly
-// only on a single instance. In a multi-instance deployment (e.g., Docker
-// Swarm, Kubernetes, Vercel Edge Functions), requests may hit different
-// instances and bypass the limit. For production multi-instance deployments,
-// replace with a Redis-backed or external rate limiter.
 
 interface RateLimitEntry {
   count: number;
@@ -66,8 +61,8 @@ function createRateLimiter(options: RateLimitOptions) {
     },
   };
 }
+
 export function checkRateLimit(key: string, _limit: number, _windowMs: number): { success: boolean; remaining: number; resetAt: number } {
-  // Simple on-the-fly limiter or use default limiter cache
   const result = defaultLimiter.check(key);
   return { success: result.allowed, remaining: result.remaining, resetAt: result.resetAt };
 }
@@ -76,7 +71,6 @@ const defaultLimiter = createRateLimiter({
   limit: 10,
   windowMs: 60_000,
 });
-
 
 export const invitationValidateLimiter = createRateLimiter({
   limit: 20,
@@ -88,14 +82,21 @@ export const invitationRedeemLimiter = createRateLimiter({
   windowMs: 60_000,
 });
 
-export function getClientIp(headersObj: Headers | Request): string {
-  const headers = 'headers' in headersObj ? headersObj.headers : headersObj;
-  const forwarded = headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
+export function getClientIp(headersObj: any): string {
+  try {
+    if (!headersObj) return 'unknown';
+    // If it's a promise, handle or fallback gracefully
+    const h = typeof headersObj.get === 'function' ? headersObj : ('headers' in headersObj ? headersObj.headers : null);
+    if (!h || typeof h.get !== 'function') return 'unknown';
 
-  const realIp = headers.get('x-real-ip');
-  if (realIp) return realIp;
+    const forwarded = h.get('x-forwarded-for');
+    if (forwarded) return forwarded.split(',')[0].trim();
 
-  return 'unknown';
+    const realIp = h.get('x-real-ip');
+    if (realIp) return realIp;
+
+    return 'unknown';
+  } catch {
+    return 'unknown';
+  }
 }
-
