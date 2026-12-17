@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { useState } from "react";
 import { editIdea } from "@/modules/ideas/actions";
 import AIAssistButton from "@/components/ai-assist-button";
 import { useRouter } from "next/navigation";
@@ -12,78 +11,54 @@ interface Category {
   name: string;
 }
 
-export default function EditIdeaForm({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = use(params);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [categoryId, setCategoryId] = useState("");
-  const [status, setStatus] = useState("");
+interface Idea {
+  id: string;
+  title: string;
+  description: string;
+  category_id: string;
+  status: string;
+}
+
+export default function EditIdeaForm({
+  initialIdea,
+  initialCategories,
+}: {
+  initialIdea: Idea;
+  initialCategories: Category[];
+  isAuthor: boolean;
+  isAdmin: boolean;
+}) {
+  const [categories] = useState<Category[]>(initialCategories);
+  const [title, setTitle] = useState(initialIdea.title);
+  const [description, setDescription] = useState(initialIdea.description);
+  const [categoryId, setCategoryId] = useState(initialIdea.category_id);
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
-
-
-  useEffect(() => {
-    async function init() {
-      const { data: catData } = await supabase
-        .from("categories")
-        .select("id, name")
-        .eq("is_active", true)
-        .order("sort_order");
-      if (catData) setCategories(catData);
-
-      const { data: idea, error } = await supabase
-        .from("ideas")
-        .select("*")
-        .eq("id", id)
-        .single();
-
-      if (error || !idea) {
-        setError("Idea not found");
-      } else {
-        setTitle(idea.title);
-        setDescription(idea.description);
-        setCategoryId(idea.category_id);
-        setStatus(idea.status);
-        if (idea.status === "archived") {
-          setError("Archived ideas cannot be edited.");
-        }
-      }
-      setLoading(false);
-    }
-    init();
-  }, [id, supabase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setError(null);
 
-    const res = await editIdea({ id, title, description, categoryId });
+    const res = await editIdea({ id: initialIdea.id, title, description, categoryId });
     if (!res.success) {
       setError(res.error || "Failed to update idea");
       setSaving(false);
     } else {
-      router.push(`/ideas/${res.id || id}`);
+      router.push(`/ideas/${res.id || initialIdea.id}`);
       router.refresh();
     }
   };
-
-  if (loading) {
-    return <div className="flex min-h-screen items-center justify-center">Loading...</div>;
-  }
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-6">
       <div className="w-full max-w-xl space-y-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Edit Idea {status === "approved" ? "(Will create new version)" : ""}
+            Edit Idea {initialIdea.status === "approved" ? "(Will create new version)" : ""}
           </h1>
-          <Link href={`/ideas/${id}`} className="text-sm font-medium text-emerald-600 hover:underline">
+          <Link href={`/ideas/${initialIdea.id}`} className="text-sm font-medium text-emerald-600 hover:underline">
             ← Cancel
           </Link>
         </div>
@@ -94,7 +69,7 @@ export default function EditIdeaForm({ params }: { params: Promise<{ id: string 
           </div>
         )}
 
-        {status !== "archived" && (
+        {initialIdea.status !== "archived" && (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
