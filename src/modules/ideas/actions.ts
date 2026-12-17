@@ -141,8 +141,8 @@ export async function editIdea(formData: { id: string; title: string; descriptio
     if (error) return { success: false, error: error.message };
   } else if (idea.status === "approved") {
     // Approved idea edit uses archive_and_replace_idea RPC
-    const adminClient = createAdminClient();
-    const { data: newId, error: rpcError } = await adminClient.rpc("archive_and_replace_idea", {
+    // Must use USER'S authenticated client (not admin) so auth.uid() matches the author
+    const { data: newId, error: rpcError } = await supabase.rpc("archive_and_replace_idea", {
       p_idea_id: formData.id,
       p_title: title,
       p_description: description,
