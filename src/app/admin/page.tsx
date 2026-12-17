@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
-
 async function AdminDashboardContent() {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -20,8 +19,15 @@ async function AdminDashboardContent() {
 
     return (
         <main className="max-w-7xl mx-auto px-4 py-8">
-            <h1 className="text-3xl font-bold mb-2">Admin Dashboard</h1>
-            <p className="text-gray-600 mb-8">CSCC IdeaHub Management & Moderation Center</p>
+            <div className="flex items-center justify-between mb-6">
+                <div>
+                    <Link href="/" className="text-sm font-medium text-emerald-600 hover:underline mb-2 inline-block">
+                        ← Back to IdeaHub
+                    </Link>
+                    <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+                    <p className="text-gray-600 mt-1">CSCC IdeaHub Management & Moderation Center</p>
+                </div>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
                 <div className="bg-white p-6 rounded-lg shadow border">
@@ -67,9 +73,3 @@ export default function AdminDashboardPage() {
         </Suspense>
     );
 }
-
-
-
-
-
-
