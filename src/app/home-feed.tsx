@@ -36,6 +36,18 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
   // Use authenticated client only for personal/user state
   const userClient = await createClient();
   const { data: { user } } = await userClient.auth.getUser();
+  
+  // Check if user is an active admin on the server
+  let isAdmin = false;
+  if (user) {
+    const { data: profile } = await userClient
+      .from("profiles")
+      .select("role, account_status")
+      .eq("id", user.id)
+      .single();
+    isAdmin = profile?.role === "admin" && profile?.account_status === "active";
+  }
+
   const unreadCount = user ? await getUnreadCount() : 0;
 
   return (
@@ -49,6 +61,11 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
           <div>
             {user ? (
               <div className="flex items-center gap-3">
+                {isAdmin && (
+                  <Link href="/admin" className="rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-3 py-2 text-sm font-medium hover:opacity-90 transition-opacity">
+                    Admin
+                  </Link>
+                )}
                 <Link href="/ideas/new" className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium">Submit</Link>
                 <Link href="/me/ideas" className="text-sm font-medium hover:underline">My Ideas</Link>
                 <Link href="/notifications" className="text-sm font-medium hover:underline flex items-center gap-1">
