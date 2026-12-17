@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Logo from '@/components/logo';
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { submitIdea } from "@/modules/ideas/actions";
@@ -58,11 +59,11 @@ export default function NewIdeaPage() {
       <div className="absolute top-6 right-6">
         <ThemeToggle />
       </div>
-      <div className="w-full max-w-xl space-y-6 rounded-xl border border-border bg-surface p-8 shadow-sm">
+      <div className="card w-full space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-lg overflow-hidden border border-border bg-surface flex items-center justify-center p-1">
-              <img src="/CSCClogo_light.jpg" alt="CSCC Logo" className="h-full w-full object-cover" />
+            <div className="flex-shrink-0">
+              <Logo />
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-ink dark:text-foreground">
               Submit New Idea
@@ -87,7 +88,7 @@ export default function NewIdeaPage() {
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+              className="input !w-auto"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id} className="bg-surface text-foreground">
@@ -109,7 +110,7 @@ export default function NewIdeaPage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Weekly Tech Workshop"
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+              className="input !w-auto"
             />
           </div>
 
@@ -125,7 +126,7 @@ export default function NewIdeaPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe your idea in detail..."
-              className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+              className="input !w-auto"
             />
             <AIAssistButton text={description} onAccept={(newText) => setDescription(newText)} />
           </div>
@@ -133,7 +134,7 @@ export default function NewIdeaPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-accent-dark text-white font-medium py-2.5 px-4 text-sm hover:opacity-95 transition-opacity disabled:opacity-50 shadow-sm"
+            className="btn btn-primary w-full"
           >
             {loading ? "Submitting..." : "Submit Idea"}
           </button>

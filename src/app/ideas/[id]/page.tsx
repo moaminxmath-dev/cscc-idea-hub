@@ -60,13 +60,13 @@ async function IdeaContent({ id }: { id: string }) {
   const getStatusBadge = (status: string) => {
     switch(status) {
       case 'approved':
-        return <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/20 uppercase tracking-wider">Approved</span>;
+        return <span className="badge badge-approved">Approved</span>;
       case 'pending':
-        return <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-500/20 uppercase tracking-wider">Pending</span>;
+        return <span className="badge badge-pending">Pending</span>;
       case 'rejected':
-        return <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-red-500/10 text-red-600 dark:bg-red-500/20 dark:text-red-300 border border-red-500/20 uppercase tracking-wider">Rejected</span>;
+        return <span className="badge badge-rejected">Rejected</span>;
       case 'archived':
-        return <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-zinc-500/10 text-zinc-600 dark:bg-zinc-500/20 dark:text-zinc-300 border border-zinc-500/20 uppercase tracking-wider">Archived</span>;
+        return <span className="badge badge-archived">Archived</span>;
       default:
         return <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-subtle text-muted uppercase tracking-wider">{status}</span>;
     }
@@ -83,7 +83,7 @@ async function IdeaContent({ id }: { id: string }) {
         </div>
 
         {idea.status === "archived" && (
-          <div className="rounded-xl border border-warning bg-warning/10 p-4 text-sm text-warning space-y-2">
+          <div className="rounded-xl border border-warning bg-warning-bg p-4 text-sm text-warning space-y-2">
             <p className="font-semibold">⚠️ This idea has been superseded and archived.</p>
             {idea.previous_idea_id && (
               <p>An updated version of this proposal was submitted.</p>
@@ -91,15 +91,15 @@ async function IdeaContent({ id }: { id: string }) {
           </div>
         )}
 
-        <div className="rounded-xl border border-border bg-surface p-8 shadow-sm space-y-6">
+        <div className="card space-y-6">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium bg-surface-subtle text-muted px-2.5 py-1 rounded-md border border-border">
               {idea.categories?.name}
             </span>
             <div className="flex items-center gap-3 text-sm font-semibold">
               <span className="text-ink dark:text-foreground">Score: <strong className="text-accent-dark dark:text-accent text-base">{score}</strong></span>
-              <span className="text-emerald-600 dark:text-emerald-400">👍 {upvotes}</span>
-              <span className="text-red-600 dark:text-red-400">👎 {downvotes}</span>
+              <span className="text-success">👍 {upvotes}</span>
+              <span className="text-danger">👎 {downvotes}</span>
             </div>
           </div>
 
@@ -123,7 +123,7 @@ async function IdeaContent({ id }: { id: string }) {
             <div className="flex items-center gap-4 pt-4 border-t border-border">
               <Link
                 href={`/ideas/${idea.id}/edit`}
-                className="rounded-lg bg-accent-dark text-white px-4 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm"
+                className="btn btn-primary"
               >
                 Edit (Create New Version)
               </Link>
@@ -134,7 +134,7 @@ async function IdeaContent({ id }: { id: string }) {
             <div className="flex items-center gap-4 pt-4 border-t border-border">
               <Link
                 href={`/ideas/${idea.id}/edit`}
-                className="rounded-lg bg-accent-dark text-white px-4 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm"
+                className="btn btn-primary"
               >
                 Edit In-Place
               </Link>
@@ -143,7 +143,7 @@ async function IdeaContent({ id }: { id: string }) {
         </div>
 
         {/* Comments Section */}
-        <div className="rounded-xl border border-border bg-surface p-8 shadow-sm space-y-6">
+        <div className="card space-y-6">
           <h2 className="text-xl font-bold text-ink dark:text-foreground">
             Comments ({comments?.length || 0})
           </h2>
@@ -182,11 +182,11 @@ async function IdeaContent({ id }: { id: string }) {
                 required
                 rows={3}
                 placeholder="Share constructive feedback..."
-                className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-all"
+                className="input !w-auto"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-accent-dark text-white font-medium py-2 px-4 text-sm hover:opacity-95 transition-opacity shadow-sm"
+                className="btn btn-primary"
               >
                 Post Comment
               </button>

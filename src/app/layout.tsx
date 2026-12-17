@@ -4,13 +4,15 @@ import "./globals.css";
 
 const spaceGrotesk = localFont({
   src: "../fonts/SpaceGrotesk-Regular.woff2",
-  variable: "--font-heading",
+  weight: "300 700",
+  variable: "--font-grotesk",
   display: "swap",
 });
 
 const inter = localFont({
   src: "../fonts/Inter-Regular.woff2",
-  variable: "--font-sans",
+  weight: "300 700",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -31,7 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `
               try {
                 const stored = localStorage.getItem('cscc_theme');
-                const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                const dark = stored === 'dark' || ((!stored || stored === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                const theme = dark ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', theme);
               } catch (e) {}
             `,

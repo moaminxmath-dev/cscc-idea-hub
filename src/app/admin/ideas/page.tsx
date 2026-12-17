@@ -1,4 +1,5 @@
-﻿import { connection } from 'next/server';
+﻿import Logo from '@/components/logo';
+import { connection } from 'next/server';
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any */
 import { getModerationQueue, moderateIdea, setFeaturedIdea } from '@/modules/admin/actions';
 import Link from 'next/link';
@@ -12,7 +13,7 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
 
     if (ideas.length === 0) {
         return (
-            <div className="bg-surface p-12 rounded-xl shadow-sm border border-border text-center text-muted">
+            <div className="card text-center">
                 No pending ideas in the moderation queue.
             </div>
         );
@@ -21,7 +22,7 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
     return (
         <div className="space-y-6">
             {ideas.map((idea: any) => (
-                <div key={idea.id} className="bg-surface p-6 rounded-xl shadow-sm border border-border space-y-4">
+                <div key={idea.id} className="card space-y-4">
                     <div className="flex justify-between items-start gap-4">
                         <div>
                             <h2 className="text-xl font-semibold text-ink dark:text-foreground">{idea.title}</h2>
@@ -29,7 +30,7 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
                                 Submitted by <span className="font-medium text-foreground">@{idea.profiles?.username || 'unknown'}</span> ({idea.profiles?.display_name}) in <span className="bg-surface-subtle border border-border px-2 py-0.5 rounded">{idea.categories?.name}</span> on {new Date(idea.created_at).toLocaleDateString()}
                             </p>
                         </div>
-                        <span className="bg-warning/10 border border-warning/20 text-warning text-xs px-2.5 py-1 rounded-md font-semibold uppercase tracking-wider">
+                        <span className="badge badge-pending">
                             {idea.status}
                         </span>
                     </div>
@@ -61,7 +62,7 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
                             await moderateIdea(idea.id, 'approved', reason);
                         }}>
                             <input type="hidden" name="reason" value="Manually approved" />
-                            <button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">
+                            <button type="submit" className="btn btn-primary">
                                 Approve
                             </button>
                         </form>
@@ -76,9 +77,9 @@ async function ModerationQueueContent({ searchParams }: { searchParams: Promise<
                                 name="rejectReason" 
                                 placeholder="Rejection reason..." 
                                 required
-                                className="border border-border rounded-lg bg-surface px-3 py-1.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+                                className="input flex-1"
                             />
-                            <button type="submit" className="bg-danger text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity shadow-sm">
+                            <button type="submit" className="btn btn-danger">
                                 Reject
                             </button>
                         </form>
@@ -95,7 +96,7 @@ export default async function AdminIdeasPage({ searchParams }: { searchParams: P
         <main className="max-w-7xl mx-auto px-4 py-8 space-y-6 animate-fade-rise">
             <div className="flex justify-between items-center border-b border-border pb-6">
                 <div className="flex items-center gap-3">
-                    <img src="/logo.svg" alt="Logo" className="h-8 w-8 object-contain" />
+                    <Logo />
                     <div>
                         <h1 className="text-2xl font-bold text-ink dark:text-foreground">Moderation Queue</h1>
                         <p className="text-sm text-muted">Review and moderate pending idea submissions.</p>
@@ -107,7 +108,7 @@ export default async function AdminIdeasPage({ searchParams }: { searchParams: P
                 </div>
             </div>
 
-            <Suspense fallback={<div className="bg-surface p-8 rounded-xl shadow-sm border border-border text-center text-muted">Loading moderation queue...</div>}>
+            <Suspense fallback={<div className="card text-center">Loading moderation queue...</div>}>
                 <ModerationQueueContent searchParams={searchParams} />
             </Suspense>
         </main>

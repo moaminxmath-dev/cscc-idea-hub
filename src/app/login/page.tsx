@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from '@/components/logo';
 import { useState, Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -49,25 +50,26 @@ function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md space-y-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm">
+    <div className="card w-full space-y-6">
       <div className="text-center space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        <div className="flex justify-center"><Logo /></div>
+        <h1 className="text-2xl font-bold tracking-tight text-ink">
           Sign in to IdeaHub
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted ">
           Enter your credentials or continue with Google
         </p>
       </div>
 
       {error && (
-        <div className="rounded-lg bg-red-50 dark:bg-red-950/50 p-3 text-sm text-red-600 dark:text-red-400">
+        <div className="rounded-lg bg-danger-bg p-3 text-sm text-danger">
           {error}
         </div>
       )}
 
       <form onSubmit={handleEmailLogin} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+          <label className="block text-sm font-medium text-foreground mb-1">
             Email address
           </label>
           <input
@@ -75,19 +77,19 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="input !w-auto"
             placeholder="you@example.com"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between mb-1">
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <label className="block text-sm font-medium text-foreground">
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
+              className="text-xs text-success hover:underline"
             >
               Forgot password?
             </Link>
@@ -97,7 +99,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="input !w-auto"
             placeholder="••••••••"
           />
         </div>
@@ -105,22 +107,22 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-4 text-sm transition-colors disabled:opacity-50"
+          className="btn btn-primary w-full"
         >
           {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
 
       <div className="relative flex py-2 items-center">
-        <div className="flex-grow border-t border-zinc-200 dark:border-zinc-800"></div>
-        <span className="flex-shrink mx-4 text-xs uppercase text-zinc-400">Or</span>
-        <div className="flex-grow border-t border-zinc-200 dark:border-zinc-800"></div>
+        <div className="flex-grow border-t border-border "></div>
+        <span className="flex-shrink mx-4 text-xs uppercase text-muted">Or</span>
+        <div className="flex-grow border-t border-border "></div>
       </div>
 
       <button
         onClick={handleGoogleLogin}
         type="button"
-        className="w-full flex items-center justify-center gap-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 py-2 px-4 text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 transition-colors"
+        className="btn btn-secondary w-full gap-3"
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24">
           <path
@@ -148,8 +150,8 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-6">
-      <Suspense fallback={<div className="text-zinc-500">Loading...</div>}>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
+      <Suspense fallback={<div className="text-muted">Loading...</div>}>
         <LoginForm />
       </Suspense>
     </div>

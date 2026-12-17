@@ -44,12 +44,12 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans p-6 md:p-12">
+    <div className="min-h-screen bg-background font-sans p-6 md:p-12">
       <div className="max-w-3xl mx-auto space-y-8">
         <header className="flex items-center justify-between border-b pb-6">
           <div>
             <h1 className="text-3xl font-bold">Notifications</h1>
-            <p className="text-sm text-zinc-500">Stay updated on your ideas and discussions</p>
+            <p className="text-sm text-muted">Stay updated on your ideas and discussions</p>
           </div>
           <div className="flex items-center gap-4">
             {(notifications as NotificationItem[]).some((n) => !n.is_read) && (
@@ -57,7 +57,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
                 "use server";
                 await markAllNotificationsRead();
               }}>
-                <button type="submit" className="text-sm font-medium text-emerald-600 hover:underline">
+                <button type="submit" className="text-sm font-medium text-accent-dark hover:underline">
                   Mark all as read
                 </button>
               </form>
@@ -68,7 +68,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
 
         <div className="space-y-3">
           {notifications.length === 0 ? (
-            <div className="p-12 text-center text-zinc-500 bg-white dark:bg-zinc-900 rounded-xl border">
+            <div className="card text-center">
               You have no notifications.
             </div>
           ) : (
@@ -78,20 +78,20 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
               return (
                 <div
                   key={n.id}
-                  className={`p-4 rounded-xl border bg-white dark:bg-zinc-900 flex items-start justify-between gap-4 transition-colors ${
-                    !n.is_read ? "border-emerald-500/50 bg-emerald-50/20 dark:bg-emerald-950/10" : ""
+                  className={`p-4 rounded-xl border bg-surface flex items-start justify-between gap-4 transition-colors ${
+                    !n.is_read ? "!border-accent !bg-surface-subtle" : ""
                   }`}
                 >
                   <div className="space-y-1">
-                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{n.message}</p>
-                    <div className="flex items-center gap-3 text-xs text-zinc-400">
+                    <p className="text-sm font-medium text-foreground">{n.message}</p>
+                    <div className="flex items-center gap-3 text-xs text-muted">
                       <span>{new Date(n.created_at).toLocaleString()}</span>
                       {hasIdea ? (
-                        <Link href={`/ideas/${n.related_idea_id}`} className="text-emerald-600 hover:underline font-medium">
+                        <Link href={`/ideas/${n.related_idea_id}`} className="text-accent-dark hover:underline font-medium">
                           View Idea →
                         </Link>
                       ) : n.related_idea_id ? (
-                        <span className="italic text-zinc-400">(Idea no longer available)</span>
+                        <span className="italic text-muted">(Idea no longer available)</span>
                       ) : null}
                     </div>
                   </div>
@@ -101,7 +101,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
                       "use server";
                       await markNotificationRead(n.id);
                     }}>
-                      <button type="submit" className="text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 shrink-0">
+                      <button type="submit" className="text-xs font-medium text-muted shrink-0">
                         Mark read
                       </button>
                     </form>
@@ -119,7 +119,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
                 Previous
               </Link>
             )}
-            <span className="px-3 py-1.5 text-sm text-zinc-500">Page {page} of {totalPages}</span>
+            <span className="px-3 py-1.5 text-sm text-muted">Page {page} of {totalPages}</span>
             {page < totalPages && (
               <Link href={`/notifications?page=${page + 1}`} className="px-3 py-1.5 rounded border text-sm">
                 Next
@@ -134,7 +134,7 @@ async function NotificationsContent({ searchParams }: { searchParams: Promise<{ 
 
 export default function NotificationsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-zinc-500">Loading notifications...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-muted">Loading notifications...</div>}>
       <NotificationsContent searchParams={searchParams} />
     </Suspense>
   );

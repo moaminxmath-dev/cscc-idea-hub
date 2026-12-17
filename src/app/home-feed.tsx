@@ -1,4 +1,5 @@
-﻿import { createClient } from "@/lib/supabase/server";
+﻿import Logo from '@/components/logo';
+import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import Link from "next/link";
 import { getUnreadCount } from "@/modules/users/actions";
@@ -55,8 +56,8 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
       <div className="max-w-4xl mx-auto space-y-8">
         <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-border pb-6 gap-4">
           <div className="flex items-center gap-4">
-            <div className="h-12 w-12 rounded-xl overflow-hidden shadow-sm border border-border bg-surface flex items-center justify-center flex-shrink-0">
-              <img src="/CSCClogo_light.jpg" alt="CSCC Logo" className="h-full w-full object-cover" />
+            <div className="flex-shrink-0">
+              <Logo />
             </div>
             <div>
               <h1 className="text-3xl font-bold tracking-tight text-ink dark:text-foreground">CSCC IdeaHub</h1>
@@ -68,18 +69,18 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
             {user ? (
               <div className="flex items-center gap-3">
                 {isAdmin && (
-                  <Link href="/admin" className="rounded-lg bg-accent-dark text-white px-3 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm">
+                  <Link href="/admin" className="btn btn-primary">
                     Admin
                   </Link>
                 )}
-                <Link href="/ideas/new" className="rounded-lg bg-accent-dark text-white px-4 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm">
+                <Link href="/ideas/new" className="btn btn-primary">
                   Submit Idea
                 </Link>
                 <Link href="/me/ideas" className="text-sm font-medium text-muted hover:text-foreground transition-colors">My Ideas</Link>
                 <Link href="/notifications" className="text-sm font-medium text-muted hover:text-foreground transition-colors flex items-center gap-1 relative">
                   Notifications
                   {unreadCount > 0 && (
-                    <span className="bg-danger text-white text-xs px-1.5 py-0.2 rounded-full font-bold">
+                    <span className="bg-danger text-on-danger text-xs px-1.5 py-0.2 rounded-full font-bold">
                       {unreadCount}
                     </span>
                   )}
@@ -87,18 +88,18 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
                 <Link href="/settings" className="text-sm font-medium text-muted hover:text-foreground transition-colors">Settings</Link>
               </div>
             ) : (
-              <Link href="/login" className="rounded-lg bg-accent-dark text-white px-4 py-2 text-sm font-medium hover:opacity-95 transition-opacity shadow-sm">
+              <Link href="/login" className="btn btn-primary">
                 Sign In
               </Link>
             )}
           </div>
         </header>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-surface p-4 rounded-xl border border-border shadow-sm">
+        <div className="card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 !p-4">
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
-            <Link href="/" className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${!categoryId ? "bg-accent-dark text-white shadow-sm" : "bg-surface-subtle text-muted hover:text-foreground"}`}>All</Link>
+            <Link href="/" className={`chip ${!categoryId ? "chip-active" : ""}`}>All</Link>
             {categories?.map((cat) => (
-              <Link key={cat.id} href={`/?category=${cat.id}&sort=${sort}`} className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${categoryId === cat.id ? "bg-accent-dark text-white shadow-sm" : "bg-surface-subtle text-muted hover:text-foreground"}`}>{cat.name}</Link>
+              <Link key={cat.id} href={`/?category=${cat.id}&sort=${sort}`} className={`chip ${categoryId === cat.id ? "chip-active" : ""}`}>{cat.name}</Link>
             ))}
           </div>
           <div className="flex items-center gap-2 text-xs self-end sm:self-center">
@@ -111,13 +112,13 @@ export default async function HomeContent({ searchParams }: { searchParams: Prom
 
         <div className="space-y-4">
           {!ideas || ideas.length === 0 ? (
-            <div className="p-12 text-center text-muted bg-surface rounded-xl border border-border flex flex-col items-center justify-center space-y-3">
-              <img src="/CSCClogo_light.jpg" alt="Empty" className="h-16 w-16 opacity-40 object-cover rounded-lg" />
+            <div className="card text-center space-y-3 flex flex-col items-center justify-center">
+              <Logo />
               <p>No approved ideas found. Be the first to submit one!</p>
             </div>
           ) : (
             ideas.map((idea) => (
-              <div key={idea.id} className="rounded-xl border border-border bg-surface p-6 space-y-3 shadow-sm hover:border-accent transition-all duration-200">
+              <div key={idea.id} className="card space-y-3 card-hover">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium bg-surface-subtle text-muted px-2.5 py-1 rounded-md border border-border">{idea.category_name}</span>
                   <span className="font-bold text-accent-dark dark:text-accent">Score: {idea.score}</span>

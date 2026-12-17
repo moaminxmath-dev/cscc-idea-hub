@@ -2,40 +2,41 @@
 
 import { useEffect, useState } from "react";
 
+const next: Record<string, string> = { system: "light", light: "dark", dark: "system" };
+const icon: Record<string, string> = { system: "◐", light: "☀", dark: "☾" };
+
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<string>("light");
+  const [mode, setMode] = useState<string | null>(null);
 
   useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme") || "light";
-    setTheme(current);
+    setMode(localStorage.getItem("cscc_theme") || "system");
   }, []);
 
-  const toggleTheme = (newTheme: string) => {
-    setTheme(newTheme);
-    document.documentElement.setAttribute("data-theme", newTheme);
-    localStorage.setItem("cscc_theme", newTheme);
-  };
+  useEffect(() => {
+    if (!mode) return;
+    const query = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      const dark = mode === "dark" || (mode === "system" && query.matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    };
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, [mode]);
+
+  const current = mode || "system";
 
   return (
-    <div className="flex items-center gap-1 bg-surface-subtle border border-border rounded-lg p-1 text-xs">
-      <button
-        onClick={() => toggleTheme("light")}
-        className={`px-2.5 py-1 rounded-md font-medium transition-all ${
-          theme === "light" ? "bg-accent-dark text-white shadow-sm" : "text-muted hover:text-foreground"
-        }`}
-        aria-label="Light mode"
-      >
-        Light
-      </button>
-      <button
-        onClick={() => toggleTheme("dark")}
-        className={`px-2.5 py-1 rounded-md font-medium transition-all ${
-          theme === "dark" ? "bg-accent text-zinc-900 shadow-sm font-bold" : "text-muted hover:text-foreground"
-        }`}
-        aria-label="Dark mode"
-      >
-        Dark
-      </button>
-    </div>
+    <button
+      type="button"
+      className="btn btn-secondary w-11 !px-0"
+      aria-label={`Theme: ${current}. Change theme`}
+      onClick={() => {
+        localStorage.setItem("cscc_theme", next[current]);
+        setMode(next[current]);
+      }}
+    >
+      {icon[current]}
+    </button>
   );
 }

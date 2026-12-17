@@ -1,111 +1,116 @@
-﻿@import "tailwindcss";
-
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --primary: #1D5FD1;
-  --primary-soft: #eff6ff;
-  --primary-dark: #1e40af;
-  --accent: #64A0FF;
-  --accent-soft: #dbeafe;
+  --background: #f4f7fd;
+  --foreground: #10141f;
+  --ink: #10141f;
   --surface: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --border-color: #cbd5e1;
-  --success-bg: #dcfce7;
-  --success-text: #166534;
-  --warning-bg: #fef9c3;
-  --warning-text: #854d0e;
-  --danger-bg: #fee2e2;
-  --danger-text: #991b1b;
-  --ink: #020617;
-  --muted: #64748b;
+  --surface-subtle: #e9effa;
+  --border-color: #d5ddec;
+  --muted: #4a5468;
+  --accent: #64a0ff;
+  --accent-dark: #1d5fd1;
+  --on-primary: #ffffff;
+  --success-bg: #dcf3e3;
+  --success-text: #12522c;
+  --warning-bg: #fff0c7;
+  --warning-text: #654500;
+  --danger-bg: #fde2e2;
+  --danger-text: #8f1d1d;
+  --on-danger: #ffffff;
+  --neutral-bg: #e6e9f0;
+  --neutral-text: #353d50;
+  color-scheme: light;
+  --radius-card: 20px;
+  --radius-field: 10px;
+  --radius-pill: 999px;
+  --space-card: 24px;
+  --fast: 120ms;
+  --base: 240ms;
+  --shadow-card: 0 6px 20px rgb(29 62 130 / .09);
 }
-
 [data-theme="dark"] {
-  --background: #090d16;
-  --foreground: #f8fafc;
-  --primary: #64A0FF;
-  --primary-soft: #1e293b;
-  --primary-dark: #3b82f6;
-  --accent: #64A0FF;
-  --accent-soft: #1e293b;
-  --surface: #111827;
-  --surface-subtle: #1f2937;
-  --border-color: #374151;
-  --success-bg: #064e3b;
-  --success-text: #a7f3d0;
-  --warning-bg: #78350f;
-  --warning-text: #fde68a;
-  --danger-bg: #7f1d1d;
-  --danger-text: #fca5a5;
-  --ink: #f8fafc;
-  --muted: #9ca3af;
+  --background: #0d1220;
+  --foreground: #edf2ff;
+  --ink: #edf2ff;
+  --surface: #161d30;
+  --surface-subtle: #202a42;
+  --border-color: #2b3650;
+  --muted: #abb6cf;
+  --accent: #64a0ff;
+  --accent-dark: #64a0ff;
+  --on-primary: #08152f;
+  --success-bg: #14392a;
+  --success-text: #b5f0cc;
+  --warning-bg: #40330f;
+  --warning-text: #ffe49a;
+  --danger-bg: #48191d;
+  --danger-text: #ffc4c4;
+  --on-danger: #3a0a0d;
+  --neutral-bg: #2a3144;
+  --neutral-text: #d8deeb;
+  color-scheme: dark;
+  --shadow-card: 0 6px 20px rgb(0 0 0 / .35);
 }
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  min-height: 100vh;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-on-primary: var(--on-primary);
+  --color-success-bg: var(--success-bg);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger-bg: var(--danger-bg);
+  --color-on-danger: var(--on-danger);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-text: var(--neutral-text);
+  --color-border: var(--border-color);
+  --color-success: var(--success-text);
+  --color-warning: var(--warning-text);
+  --color-danger: var(--danger-text);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-grotesk), system-ui, sans-serif;
 }
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading), system-ui, sans-serif;
-  color: var(--ink);
+@layer base {
+  body { background: var(--background); color: var(--foreground); min-height: 100vh; }
+  h1, h2, h3 { font-family: var(--font-heading); color: var(--ink); }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 }
-
-[data-theme="dark"] h1, 
-[data-theme="dark"] h2, 
-[data-theme="dark"] h3, 
-[data-theme="dark"] h4, 
-[data-theme="dark"] h5, 
-[data-theme="dark"] h6 {
-  color: var(--foreground);
+@layer components {
+  .card { background: var(--surface); color: var(--foreground); border: 1px solid var(--border-color); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-card); }
+  .card-hover { transition: transform var(--fast); }
+  .card-hover:hover { transform: translateY(-3px); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid transparent; font-size: .875rem; font-weight: 600; transition: transform var(--fast); }
+  .btn:active, .chip:active { transform: scale(.95); }
+  .btn:disabled { opacity: .5; }
+  .btn-primary { background: var(--accent-dark); color: var(--on-primary); }
+  .btn-secondary { background: var(--surface); color: var(--foreground); border-color: var(--border-color); }
+  .btn-danger { background: var(--danger-text); color: var(--on-danger); }
+  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; white-space: nowrap; border-radius: var(--radius-pill); border: 1px solid var(--border-color); background: var(--surface); color: var(--foreground); font-size: .875rem; font-weight: 500; }
+  .chip-active { background: var(--accent-dark); color: var(--on-primary); border-color: var(--accent-dark); }
+  .input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-field); background: var(--surface); color: var(--foreground); }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); font-size: .8125rem; font-weight: 600; text-transform: capitalize; }
+  .badge-pending { background: var(--warning-bg); color: var(--warning-text); }
+  .badge-approved { background: var(--success-bg); color: var(--success-text); }
+  .badge-rejected { background: var(--danger-bg); color: var(--danger-text); }
+  .badge-archived { background: var(--neutral-bg); color: var(--neutral-text); }
 }
-
-button {
-  min-height: 40px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
+.animate-fade-rise { animation: fadeRise var(--base) ease-out both; }
+@keyframes fadeRise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes join { from { opacity: 0; transform: translate(var(--x), var(--y)); } }
+.join { animation: join 800ms cubic-bezier(.2,.9,.3,1.2) both; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@layer components {
+  .table { width: 100%; font-size: .875rem; }
+  .table tbody tr:hover { background: var(--surface-subtle); }
 }
-
-input, select, textarea {
-  min-height: 42px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  background-color: var(--surface);
-  color: var(--foreground);
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-.animate-fade-rise {
-  animation: fadeRise 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes fadeRise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Fallbacks for pages without the new classes; utilities and .btn/.input override these */
+@layer base {
+  button { min-height: 40px; padding: 8px 16px; border-radius: var(--radius-field); font-weight: 500; }
+  input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea { min-height: 42px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-field); background: var(--surface); color: var(--foreground); }
 }

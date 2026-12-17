@@ -21,19 +21,19 @@ async function SettingsContent() {
   const isEmailPasswordUser = user.identities?.some((id) => id.provider === "email");
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans p-6 md:p-12">
+    <div className="min-h-screen bg-background font-sans p-6 md:p-12">
       <div className="max-w-2xl mx-auto space-y-8">
         <header className="flex items-center justify-between border-b pb-6">
           <div>
             <h1 className="text-3xl font-bold">Account Settings</h1>
-            <p className="text-sm text-zinc-500">Manage your profile and security credentials</p>
+            <p className="text-sm text-muted">Manage your profile and security credentials</p>
           </div>
           <Link href="/" className="text-sm font-medium hover:underline">← Home</Link>
         </header>
 
         <div className="space-y-6">
           {/* Profile Form */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border space-y-4">
+          <div className="card space-y-4">
             <h2 className="text-lg font-semibold">Profile Information</h2>
             <form action={async (formData) => {
               "use server";
@@ -48,7 +48,7 @@ async function SettingsContent() {
                   type="text"
                   disabled
                   value={profile?.username || ""}
-                  className="w-full px-3 py-2 rounded-lg border bg-zinc-100 dark:bg-zinc-800 text-zinc-500 text-sm cursor-not-allowed"
+                  className="input opacity-70 cursor-not-allowed"
                 />
               </div>
 
@@ -61,7 +61,7 @@ async function SettingsContent() {
                   required
                   minLength={2}
                   maxLength={50}
-                  className="w-full px-3 py-2 rounded-lg border bg-transparent text-sm"
+                  className="input"
                 />
               </div>
 
@@ -71,13 +71,13 @@ async function SettingsContent() {
                   type="email"
                   disabled
                   value={user.email || ""}
-                  className="w-full px-3 py-2 rounded-lg border bg-zinc-100 dark:bg-zinc-800 text-zinc-500 text-sm cursor-not-allowed"
+                  className="input opacity-70 cursor-not-allowed"
                 />
               </div>
 
               <button
                 type="submit"
-                className="rounded-lg bg-emerald-600 text-white px-4 py-2 text-sm font-medium hover:bg-emerald-700 transition-colors"
+                className="btn btn-primary"
               >
                 Save Changes
               </button>
@@ -86,7 +86,7 @@ async function SettingsContent() {
 
           {/* Password Change Form (Email/Password users only) */}
           {isEmailPasswordUser && (
-            <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border space-y-4">
+            <div className="card space-y-4">
               <h2 className="text-lg font-semibold">Change Password</h2>
               <form action={async (formData) => {
                 "use server";
@@ -102,12 +102,12 @@ async function SettingsContent() {
                     name="new_password"
                     required
                     minLength={6}
-                    className="w-full px-3 py-2 rounded-lg border bg-transparent text-sm"
+                    className="input"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
+                  className="btn btn-primary"
                 >
                   Update Password
                 </button>
@@ -116,10 +116,10 @@ async function SettingsContent() {
           )}
 
           {/* Sign Out */}
-          <div className="bg-white dark:bg-zinc-900 p-6 rounded-xl border flex items-center justify-between">
+          <div className="card flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold">Sign Out</h2>
-              <p className="text-xs text-zinc-500">Sign out of your account on this device</p>
+              <p className="text-xs text-muted">Sign out of your account on this device</p>
             </div>
             <form action={async () => {
               "use server";
@@ -129,7 +129,7 @@ async function SettingsContent() {
             }}>
               <button
                 type="submit"
-                className="rounded-lg bg-red-600 text-white px-4 py-2 text-sm font-medium hover:bg-red-700 transition-colors"
+                className="btn btn-danger"
               >
                 Sign Out
               </button>
@@ -143,7 +143,7 @@ async function SettingsContent() {
 
 export default function SettingsPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-zinc-500">Loading settings...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-muted">Loading settings...</div>}>
       <SettingsContent />
     </Suspense>
   );

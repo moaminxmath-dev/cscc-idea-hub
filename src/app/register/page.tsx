@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from '@/components/logo';
 import { useState, useEffect, Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { validateInvitation } from "@/modules/invitations/actions";
@@ -68,24 +69,25 @@ function RegisterContent() {
   };
 
   if (loading) return <div className="flex min-h-screen items-center justify-center">Validating invitation...</div>;
-  if (error) return <div className="flex min-h-screen items-center justify-center p-6 text-center text-red-600">{error}</div>;
+  if (error) return <div className="flex min-h-screen items-center justify-center p-6 text-center text-danger">{error}</div>;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-6">
-      <div className="w-full max-w-md space-y-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
+      <div className="card w-full space-y-6">
+        <div className="flex justify-center"><Logo /></div>
         <h1 className="text-2xl font-bold text-center">Join IdeaHub</h1>
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
             <label className="block text-sm mb-1">Email</label>
-            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="w-full border rounded px-3 py-2 text-sm bg-transparent" />
+            <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="input" />
           </div>
           <div>
             <label className="block text-sm mb-1">Password</label>
-            <input type="password" required value={password} onChange={e => setPassword(e.target.value)} className="w-full border rounded px-3 py-2 text-sm bg-transparent" />
+            <input type="password" required value={password} onChange={e => setPassword(e.target.value)} className="input" />
           </div>
-          <button type="submit" className="w-full bg-emerald-600 text-white py-2 rounded text-sm font-medium">Create Account</button>
+          <button type="submit" className="btn btn-primary w-full">Create Account</button>
         </form>
-        <button onClick={handleGoogle} type="button" className="w-full border py-2 rounded text-sm font-medium">Continue with Google</button>
+        <button onClick={handleGoogle} type="button" className="btn btn-secondary w-full">Continue with Google</button>
       </div>
     </div>
   );

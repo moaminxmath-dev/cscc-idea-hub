@@ -52,19 +52,19 @@ export default function EditIdeaForm({
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 dark:bg-zinc-950 p-6">
-      <div className="w-full max-w-xl space-y-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 shadow-sm">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-6">
+      <div className="card w-full space-y-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl font-bold tracking-tight text-ink">
             Edit Idea {initialIdea.status === "approved" ? "(Will create new version)" : ""}
           </h1>
-          <Link href={`/ideas/${initialIdea.id}`} className="text-sm font-medium text-emerald-600 hover:underline">
+          <Link href={`/ideas/${initialIdea.id}`} className="text-sm font-medium text-accent-dark hover:underline">
             ← Cancel
           </Link>
         </div>
 
         {error && (
-          <div className="rounded-lg bg-red-50 dark:bg-red-950/50 p-3 text-sm text-red-600 dark:text-red-400">
+          <div className="rounded-lg bg-danger-bg p-3 text-sm text-danger">
             {error}
           </div>
         )}
@@ -72,16 +72,16 @@ export default function EditIdeaForm({
         {initialIdea.status !== "archived" && (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Category
               </label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="input !w-auto"
               >
                 {categories.map((cat) => (
-                  <option key={cat.id} value={cat.id} className="dark:bg-zinc-900">
+                  <option key={cat.id} value={cat.id} className="">
                     {cat.name}
                   </option>
                 ))}
@@ -89,7 +89,7 @@ export default function EditIdeaForm({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Title (5–120 characters)
               </label>
               <input
@@ -99,12 +99,12 @@ export default function EditIdeaForm({
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="input !w-auto"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+              <label className="block text-sm font-medium text-foreground mb-1">
                 Description (20–5000 characters)
               </label>
               <textarea
@@ -114,7 +114,7 @@ export default function EditIdeaForm({
                 rows={6}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent px-3 py-2 text-sm text-zinc-900 dark:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="input !w-auto"
               />
               <AIAssistButton text={description} onAccept={(newText) => setDescription(newText)} />
             </div>
@@ -122,7 +122,7 @@ export default function EditIdeaForm({
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 px-4 text-sm transition-colors disabled:opacity-50"
+              className="btn btn-primary w-full"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>
