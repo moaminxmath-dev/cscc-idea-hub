@@ -10,11 +10,9 @@ const icon: Record<string, React.ReactNode> = {
 };
 
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<string | null>(null);
-
-  useEffect(() => {
-    setMode(localStorage.getItem("cscc_theme") || "system");
-  }, []);
+  const [mode, setMode] = useState<string>(() =>
+    typeof window !== "undefined" ? localStorage.getItem("cscc_theme") || "system" : "system"
+  );
 
   useEffect(() => {
     if (!mode) return;

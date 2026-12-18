@@ -1,9 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Suspense, use } from "react";
 import { addComment } from "@/modules/comments/actions";
 import ThemeToggle from "@/components/theme-toggle";
+import VoteButton from "@/components/vote-button";
 
 export const revalidate = 0; // Dynamic for real-time comment / idea state
 
@@ -50,6 +53,16 @@ async function IdeaContent({ id }: { id: string }) {
   const score = scoreData?.score || 0;
   const upvotes = scoreData?.upvotes || 0;
   const downvotes = scoreData?.downvotes || 0;
+  let userVote: number | null = null;
+  if (user) {
+    const { data: voteData } = await supabase
+      .from("votes")
+      .select("vote_value")
+      .eq("idea_id", id)
+      .eq("user_id", user.id)
+      .maybeSingle();
+    userVote = voteData?.vote_value ?? null;
+  }
 
   const { data: comments } = await supabase
     .from("public_comments_view")
@@ -84,7 +97,7 @@ async function IdeaContent({ id }: { id: string }) {
 
         {idea.status === "archived" && (
           <div className="rounded-xl border border-warning bg-warning-bg p-4 text-sm text-warning space-y-2">
-            <p className="font-semibold">⚠️ This idea has been superseded and archived.</p>
+            <p className="flex items-center gap-2 font-semibold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17.5v.01" /></svg> This idea has been superseded and archived.</p>
             {idea.previous_idea_id && (
               <p>An updated version of this proposal was submitted.</p>
             )}
@@ -98,8 +111,8 @@ async function IdeaContent({ id }: { id: string }) {
             </span>
             <div className="flex items-center gap-3 text-sm font-semibold">
               <span className="text-ink dark:text-foreground">Score: <strong className="text-accent-dark dark:text-accent text-base">{score}</strong></span>
-              <span className="text-success">👍 {upvotes}</span>
-              <span className="text-danger">👎 {downvotes}</span>
+              <span className="inline-flex items-center gap-1 text-success" title="Upvotes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>{upvotes}</span>
+              <span className="inline-flex items-center gap-1 text-danger" title="Downvotes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>{downvotes}</span>
             </div>
           </div>
 
@@ -118,6 +131,24 @@ async function IdeaContent({ id }: { id: string }) {
           <div className="prose dark:prose-invert max-w-none text-foreground/90 whitespace-pre-wrap text-sm leading-relaxed">
             {idea.description}
           </div>
+          {idea.status === "approved" && (
+            <div className="pt-4 border-t border-border flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-medium text-foreground mb-2">Cast your vote</h3>
+                {user ? (
+                  isAuthor ? (
+                    <p className="text-xs text-muted">You cannot vote on your own idea.</p>
+                  ) : (
+                    <VoteButton ideaId={id} initialVote={userVote} />
+                  )
+                ) : (
+                  <p className="text-xs text-muted">
+                    Please <Link href="/login" className="text-accent-dark dark:text-accent font-medium hover:underline">sign in</Link> to vote.
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
 
           {isAuthor && idea.status === "approved" && (
             <div className="flex items-center gap-4 pt-4 border-t border-border">

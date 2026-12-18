@@ -228,21 +228,11 @@ describe('IdeaHub Concurrency Tests (20 iterations each)', () => {
           await c2.query('SET LOCAL ROLE authenticated');
           await c2.query(`SELECT set_config('request.jwt.claims.sub', $1, true);`, [m2Id]);
 
-          const p1 = c1
-            .query(
-              `INSERT INTO votes (user_id, idea_id, vote_value) VALUES ($1, $2, 1)
-               ON CONFLICT (user_id, idea_id) DO UPDATE SET vote_value = EXCLUDED.vote_value;`,
-              [m2Id, ideaId]
-            )
+          const p1 = c1.query(`SELECT vote_idea($1, 1::smallint);`, [ideaId])
             .then(async (r) => { await c1.query('COMMIT'); return r; })
             .catch(async (e) => { await c1.query('ROLLBACK'); throw e; });
 
-          const p2 = c2
-            .query(
-              `INSERT INTO votes (user_id, idea_id, vote_value) VALUES ($1, $2, 1)
-               ON CONFLICT (user_id, idea_id) DO UPDATE SET vote_value = EXCLUDED.vote_value;`,
-              [m2Id, ideaId]
-            )
+          const p2 = c2.query(`SELECT vote_idea($1, 1::smallint);`, [ideaId])
             .then(async (r) => { await c2.query('COMMIT'); return r; })
             .catch(async (e) => { await c2.query('ROLLBACK'); throw e; });
 
