@@ -33,16 +33,17 @@ export async function voteIdea(ideaId: string, value: number) {
     return { success: false, error: "Rate limit exceeded. Please wait." };
   }
 
-  // Single upsert to prevent duplicates
-  const { error } = await supabase
-    .from("votes")
-    .upsert(
-      { user_id: user.id, idea_id: ideaId, vote_value: value },
-      { onConflict: "user_id,idea_id" }
-    );
+  const { data, error } = await supabase.rpc("vote_idea", {
+    p_idea_id: ideaId,
+    p_vote_value: value,
+  });
 
   if (error) {
     return { success: false, error: error.message };
+  }
+
+  if (!data.success) {
+    return { success: false, error: data.error };
   }
 
   revalidatePath(`/ideas/${ideaId}`);
@@ -55,14 +56,16 @@ export async function withdrawVote(ideaId: string) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "Not authenticated" };
 
-  const { error } = await supabase
-    .from("votes")
-    .delete()
-    .eq("user_id", user.id)
-    .eq("idea_id", ideaId);
+  const { data, error } = await supabase.rpc("withdraw_vote", {
+    p_idea_id: ideaId,
+  });
 
   if (error) {
     return { success: false, error: error.message };
+  }
+
+  if (!data.success) {
+    return { success: false, error: data.error };
   }
 
   revalidatePath(`/ideas/${ideaId}`);
